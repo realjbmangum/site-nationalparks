@@ -19,6 +19,7 @@ function isFilePath(pathname: string): boolean {
 /** Collapse aliases and the trailing-slash form onto one path. Query strings stay. */
 export function normalizePath(pathname: string): string {
   if (pathname === '/tips' || pathname === '/tips/') return '/guides';
+  if (pathname === '/gear' || pathname === '/gear/') return '/shop';
   if (/^\/shop\/[^/]+\/?$/.test(pathname)) return '/shop';
 
   const stateMatch = pathname.match(/^\/states\/([^/]+)\/?$/);
