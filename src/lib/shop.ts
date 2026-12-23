@@ -416,6 +416,49 @@ export function categoryLabel(category: ShopCategoryId): string {
   return SHOP_CATEGORIES.find((item) => item.id === category)?.label ?? category;
 }
 
+export function recipientLabel(recipient: ShopRecipientId): string {
+  return SHOP_RECIPIENTS.find((item) => item.id === recipient)?.label ?? recipient;
+}
+
+const CATEGORY_SYNONYMS: Record<ShopCategoryId, string[]> = {
+  maps: ['poster', 'map', 'scratch-off', 'scratch', 'tracker'],
+  stickers: ['sticker', 'stickers', 'bottle', 'water', 'canteen'],
+  journals: ['journal', 'passport', 'stamp', 'notebook'],
+  gifts: ['book', 'guide', 'guidebook', 'gift', 'calendar', 'ornament'],
+};
+
+const RECIPIENT_SYNONYMS: Record<ShopRecipientId, string[]> = {
+  'first-time': ['first', 'visit', 'beginner'],
+  'road-tripper': ['road', 'trip', 'travel'],
+  kids: ['kids', 'kid', 'children', 'family', 'families'],
+  collector: ['collector', 'collect'],
+  stocking: ['stocking', 'christmas', 'small', 'stuffer'],
+  'coffee-table': ['coffee', 'table', 'home'],
+};
+
+export function productSearchText(product: ShopProduct): string {
+  const parts = [
+    product.name,
+    product.blurb,
+    categoryLabel(product.category),
+    ...CATEGORY_SYNONYMS[product.category],
+    ...product.recipients.flatMap((recipient) => [
+      recipient,
+      recipientLabel(recipient),
+      ...RECIPIENT_SYNONYMS[recipient],
+    ]),
+  ];
+
+  const hay = `${product.name} ${product.blurb}`.toLowerCase();
+  if (hay.includes('bottle')) parts.push('water bottle', 'bottle');
+  if (hay.includes('ornament')) parts.push('christmas', 'stocking', 'ornament');
+  if (hay.includes('calendar')) parts.push('2027', 'calendar');
+  if (hay.includes('poster')) parts.push('poster');
+  if (hay.includes('passport')) parts.push('passport', 'stamp');
+
+  return parts.join(' ').toLowerCase();
+}
+
 export function isAmazonProductUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
@@ -450,7 +493,7 @@ export function shopCollectionSchema(siteUrl: string) {
         '@type': 'ListItem',
         position: index + 1,
         name: product.name,
-        url: amazonProductUrl(product.asin),
+        url: `${siteUrl}/shop#asin-${product.asin}`,
       })),
     },
   };

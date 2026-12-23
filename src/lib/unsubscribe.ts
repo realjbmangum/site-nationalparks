@@ -50,10 +50,31 @@ export async function signUnsubscribeEmail(email: string, secret: string): Promi
   return bytesToHex(signature);
 }
 
+export interface UnsubscribeSignaturePolicy {
+  requireSignature?: boolean;
+  cutoffIso?: string;
+  now?: Date;
+}
+
+export function shouldRequireUnsubscribeSignature(
+  secret: string | undefined,
+  policy: UnsubscribeSignaturePolicy = {}
+): boolean {
+  if (!secret) return false;
+  if (policy.requireSignature) return true;
+  if (policy.cutoffIso) {
+    const cutoff = Date.parse(policy.cutoffIso);
+    const now = policy.now ?? new Date();
+    if (!Number.isNaN(cutoff) && now.getTime() >= cutoff) return true;
+  }
+  return false;
+}
+
 export async function verifyUnsubscribeSignature(
   email: string,
   signature: string | null,
-  secret: string | undefined
+  secret: string | undefined,
+  policy: UnsubscribeSignaturePolicy = {}
 ): Promise<boolean> {
   if (!secret) {
     // Secret is not configured yet: rely on POST confirmation for CSRF/scanner protection.
@@ -69,9 +90,10 @@ export async function verifyUnsubscribeSignature(
   }
 
   // Grace window: unsigned links from already-sent drip emails still work after
-  // the user confirms. Once UNSUBSCRIBE_SECRET is set in Cloudflare Pages and
-  // workers/drip-sender, unsigned links should also be rejected after that window.
-  return true;
+  // the user confirms. Once UNSUBSCRIBE_SECRET is set, flip
+  // UNSUBSCRIBE_REQUIRE_SIGNATURE=true or set UNSUBSCRIBE_CUTOFF_ISO so unsigned
+  // links are rejected with no further code change.
+  return !shouldRequireUnsubscribeSignature(secret, policy);
 }
 
 export async function buildUnsubscribeUrl(

@@ -1,20 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="sky-guidebook" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7D7A1"/>
+      <stop offset="0.45" stop-color="#E7C48A"/>
+      <stop offset="1" stop-color="#7FA3B5"/>
+    </linearGradient>
+    <filter id="grain-guidebook" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="12" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
   <rect width="800" height="600" fill="#F3EBDD"/>
-  <ellipse cx="400" cy="492" rx="176" ry="18" fill="#1F2933" opacity="0.10"/>
+  <rect width="800" height="600" filter="url(#grain-guidebook)" opacity="0.55"/>
+  <ellipse cx="390" cy="556" rx="190" ry="16" fill="#1F2933" opacity="0.12"/>
   
-    <g transform="rotate(-6 360 300)">
-      <rect x="268" y="108" width="230" height="370" rx="5" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="286" y="126" width="194" height="334" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="286" y="126" width="194" height="88" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="304,200 339,152 374,200" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      <g transform="translate(430 202) scale(0.55)">
-    <polygon points="0,-28 12,-8 6,-8 16,10 8,10 18,28 -18,28 -8,10 -16,10 -6,-8 -12,-8" fill="#FFB627" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="-3" y="28" width="6" height="10" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-      <rect x="310" y="240" width="146" height="10" rx="3" fill="#15361D"/>
-      <path d="M310 276 H450 M310 300 H430 M310 324 H446 M310 348 H418" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(-8 360 310)">
+      <rect x="200" y="50" width="300" height="490" rx="6" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="224" y="74" width="252" height="442" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="224" y="74" width="252" height="180" fill="url(#sky-guidebook)" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="330" y="150" width="28" height="90" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="344,118 318,150 370,150" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="336" y="168" width="16" height="16" fill="#F4A300"/>
+      <path d="M250 230 C300 210 360 220 430 236" stroke="#7FA3B5" stroke-width="10" fill="none"/>
+      <polygon points="240,240 275,200 310,240" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="250" y="280" width="200" height="14" rx="3" fill="#15361D"/>
+      <path d="M250 324 H450 M250 356 H420 M250 388 H444 M250 420 H400" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <path d="M470 150 C500 210 500 300 468 360" stroke="#F4A300" stroke-width="8" stroke-linecap="round"/>
+    <path d="M500 90 C540 190 540 320 496 410" stroke="#F4A300" stroke-width="10" stroke-linecap="round"/>
   
 </svg>

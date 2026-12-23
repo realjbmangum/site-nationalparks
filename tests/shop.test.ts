@@ -128,5 +128,16 @@ describe('shop page compliance', () => {
     assert.equal(serialized.includes('price'), false);
     assert.equal(serialized.includes('AggregateRating'), false);
     assert.equal(ourPickProducts().length, 4);
+    for (const item of schema.mainEntity.itemListElement) {
+      assert.match(item.url, /^https:\/\/bestusnationalparks\.com\/shop#asin-[A-Z0-9]{10}$/);
+    }
+  });
+
+  it('keeps catalog cards anchored and uses async image decoding', () => {
+    assert.equal(SHOP_CARD.includes('decoding="async"'), true);
+    assert.equal(SHOP_CARD.includes('fetchpriority'), false);
+    assert.equal(SHOP_PAGE.includes('id={`asin-${product.asin}`}'), false);
+    assert.equal(SHOP_CARD.includes('asin-${product.asin}'), true);
+    assert.equal(SHOP_PAGE.includes('Swipe for more'), false);
   });
 });

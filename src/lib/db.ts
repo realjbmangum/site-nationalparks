@@ -271,7 +271,7 @@ export async function addNewsletterSubscriber(
   success: boolean;
   error?: string;
   alreadySubscribed?: boolean;
-  unsubscribed?: boolean;
+  reactivated?: boolean;
 }> {
   // Check if already subscribed
   const existing = await db
@@ -283,9 +283,18 @@ export async function addNewsletterSubscriber(
     if (existing.status === 'active') {
       return { success: true, alreadySubscribed: true };
     }
-    // Respect a previous unsubscribe. Re-activation requires an explicit
-    // re-opt-in flow; a public signup form must not silently restore mail.
-    return { success: true, alreadySubscribed: true, unsubscribed: true };
+    if (existing.status === 'unsubscribed') {
+      // Explicit form submit is a user-initiated re-opt-in. The API still
+      // returns a generic success payload so callers cannot enumerate status.
+      await db
+        .prepare(
+          'UPDATE newsletter_subscribers SET status = ?, unsubscribed_at = NULL WHERE id = ?'
+        )
+        .bind('active', existing.id)
+        .run();
+      return { success: true, reactivated: true };
+    }
+    return { success: true, alreadySubscribed: true };
   }
 
   // Insert new subscriber

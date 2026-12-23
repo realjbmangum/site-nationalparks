@@ -20,7 +20,11 @@ const parksGeoJSON = {
       difficulty: park.difficulty,
       annual_visitors: park.annual_visitors,
       photo_url: park.photo_url,
-      description: park.description,
+      description: park.description
+        ? park.description.length > 160
+          ? `${park.description.slice(0, 157).trimEnd()}...`
+          : park.description
+        : park.description,
       entrance_fee: park.entrance_fee,
     },
     geometry: {

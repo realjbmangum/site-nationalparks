@@ -1,38 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="sky-scatter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7D7A1"/>
+      <stop offset="0.45" stop-color="#E7C48A"/>
+      <stop offset="1" stop-color="#7FA3B5"/>
+    </linearGradient>
+    <filter id="grain-scatter" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="10" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
   <rect width="800" height="600" fill="#F3EBDD"/>
-  <ellipse cx="400" cy="492" rx="176" ry="18" fill="#1F2933" opacity="0.10"/>
+  <rect width="800" height="600" filter="url(#grain-scatter)" opacity="0.55"/>
+  <ellipse cx="400" cy="530" rx="230" ry="18" fill="#1F2933" opacity="0.12"/>
   
-    <rect x="250" y="168" width="300" height="250" rx="16" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="274" y="192" width="252" height="36" rx="6" fill="#1E4D2B"/>
-    <g transform="translate(210 150) rotate(18)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(560 168) rotate(-12)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(188 300) rotate(22)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(590 320) rotate(-18)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(230 430) rotate(8)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#8A5A3C" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(540 440) rotate(-24)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#FFB627" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(320 140) rotate(6)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </g><g transform="translate(470 128) rotate(-8)">
-        <rect x="-28" y="-22" width="56" height="44" rx="8" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="-16,12 -5,-4 6,12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="230" y="150" width="340" height="300" rx="18" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="258" y="178" width="284" height="44" rx="8" fill="#1E4D2B"/>
+    <g transform="translate(150 120) rotate(-18)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(640 140) rotate(14)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(120 300) rotate(20)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(670 320) rotate(-16)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(170 470) rotate(8)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#8A5A3C" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(620 480) rotate(-22)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#FFB627" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(300 90) rotate(6)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </g><g transform="translate(500 86) rotate(-8)">
+        <rect x="-42" y="-34" width="84" height="68" rx="12" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-34" y="-26" width="68" height="52" rx="8" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="-18,16 -4,-4 10,16" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
-    <g transform="translate(400 330) scale(1.1)">
-    <polygon points="0,-28 12,-8 6,-8 16,10 8,10 18,28 -18,28 -8,10 -16,10 -6,-8 -12,-8" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="-3" y="28" width="6" height="10" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(400 330) scale(1.35)">
+    <polygon points="0,-34 14,-10 7,-10 18,12 9,12 22,34 -22,34 -9,12 -18,12 -7,-10 -14,-10" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-3.5" y="34" width="7" height="12" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   
 </svg>

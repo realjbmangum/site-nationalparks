@@ -129,7 +129,8 @@ async function processDrip(
           sub.email,
           emailData.subject,
           personalizedHtml,
-          unsubscribeUrl
+          unsubscribeUrl,
+          Boolean(env.UNSUBSCRIBE_SECRET)
         );
 
         await env.DB.prepare(
@@ -157,24 +158,31 @@ async function sendEmail(
   to: string,
   subject: string,
   html: string,
-  unsubscribeUrl: string
+  unsubscribeUrl: string,
+  signed: boolean
 ): Promise<void> {
+  const payload: Record<string, unknown> = {
+    personalizations: [{ to: [{ email: to }] }],
+    from: { email: FROM_EMAIL, name: FROM_NAME },
+    subject,
+    content: [{ type: 'text/html', value: html }],
+  };
+
+  // Advertise one-click unsubscribe only when the URL is HMAC-signed.
+  if (signed) {
+    payload.headers = {
+      'List-Unsubscribe': `<${unsubscribeUrl}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    };
+  }
+
   const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email: to }] }],
-      from: { email: FROM_EMAIL, name: FROM_NAME },
-      subject,
-      content: [{ type: 'text/html', value: html }],
-      headers: {
-        'List-Unsubscribe': `<${unsubscribeUrl}>`,
-        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-      },
-    }),
+    body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
