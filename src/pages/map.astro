@@ -20,6 +20,11 @@ const parksGeoJSON = {
       difficulty: park.difficulty,
       annual_visitors: park.annual_visitors,
       photo_url: park.photo_url,
+      description: park.description
+        ? park.description.length > 160
+          ? `${park.description.slice(0, 157).trimEnd()}...`
+          : park.description
+        : park.description,
       entrance_fee: park.entrance_fee,
     },
     geometry: {
@@ -354,13 +359,34 @@ const parksGeoJSON = {
         ? `${(props.annual_visitors / 1000000).toFixed(1)}M`
         : `${Math.round(props.annual_visitors / 1000)}K`;
 
-      const detailsHref = '/parks/' + encodeURIComponent(props.slug);
+      const escapeHtml = (value) => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const safePhotoUrl = (() => {
+        if (!props.photo_url) return '';
+        try {
+          const parsed = new URL(props.photo_url);
+          return parsed.protocol === 'https:' ? parsed.href : '';
+        } catch {
+          return '';
+        }
+      })();
+
+      const safeName = escapeHtml(props.name);
+      const safeState = escapeHtml(props.state);
+      const safeDescription = escapeHtml(props.description || '');
+      const detailsHref = '/parks/' + encodeURIComponent(String(props.slug || ''));
 
       const html = `
         <div class="p-1 max-w-[250px]">
-          ${props.photo_url ? `<img src="${props.photo_url}" alt="${props.name}" class="w-full h-32 object-cover rounded-lg mb-2" />` : ''}
-          <h3 class="font-bold text-gray-900">${props.name}</h3>
-          <p class="text-sm text-gray-600 mb-2">${props.state}</p>
+          ${safePhotoUrl ? `<img src="${escapeHtml(safePhotoUrl)}" alt="${safeName}" class="w-full h-32 object-cover rounded-lg mb-2" />` : ''}
+          <h3 class="font-bold text-gray-900">${safeName}</h3>
+          <p class="text-sm text-gray-600 mb-2">${safeState}</p>
+          ${safeDescription ? `<p class="text-xs text-gray-500 mb-2">${safeDescription}</p>` : ''}
           <div class="flex items-center gap-2 mb-2">
             <span class="text-xs px-2 py-1 rounded-full text-white ${difficultyColors[props.difficulty] || 'bg-green-700'}">
               ${difficultyLabels[props.difficulty] || 'Moderate'}

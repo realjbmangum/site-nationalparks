@@ -347,11 +347,7 @@ const homeSchema = {
       const data = await response.json();
 
       if (data.success) {
-        if (data.alreadySubscribed) {
-          message.textContent = "You're already on the list! Check your email for your checklist.";
-        } else {
-          message.textContent = "You're in! Check your email for the parks checklist.";
-        }
+        message.textContent = "You're in! Check your email for the parks checklist.";
         message.className = 'text-green-700 text-sm mt-4 font-medium';
         form.reset();
         btn.textContent = 'Subscribed!';

@@ -63,6 +63,34 @@ describe('unsubscribe tokens', () => {
     assert.equal(await verifyUnsubscribeSignature('reader@example.com', null, 'configured-secret'), true);
   });
 
+  it('rejects unsigned links when signature enforcement is turned on', async () => {
+    const secret = 'configured-secret';
+    assert.equal(
+      await verifyUnsubscribeSignature('reader@example.com', null, secret, { requireSignature: true }),
+      false
+    );
+    assert.equal(
+      await verifyUnsubscribeSignature('reader@example.com', null, secret, {
+        cutoffIso: '2020-01-01T00:00:00.000Z',
+        now: new Date('2026-12-23T00:00:00.000Z'),
+      }),
+      false
+    );
+    assert.equal(
+      await verifyUnsubscribeSignature('reader@example.com', null, secret, {
+        cutoffIso: '2099-01-01T00:00:00.000Z',
+        now: new Date('2026-12-23T00:00:00.000Z'),
+      }),
+      true
+    );
+  });
+
+  it('rejects a non-empty signature that does not match the configured HMAC', async () => {
+    const secret = 'configured-secret';
+    assert.equal(await verifyUnsubscribeSignature('reader@example.com', 'deadbeef', secret), false);
+    assert.equal(await verifyUnsubscribeSignature('reader@example.com', '00'.repeat(32), secret), false);
+  });
+
   it('adds a signature to generated unsubscribe URLs when a secret is set', async () => {
     const url = await buildUnsubscribeUrl('https://bestusnationalparks.com', 'reader@example.com', 'secret');
     const parsed = new URL(url);

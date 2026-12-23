@@ -28,10 +28,22 @@ async function readUnsubscribeParams(request: Request, url: URL): Promise<{
   };
 }
 
+function signaturePolicy(env: {
+  UNSUBSCRIBE_REQUIRE_SIGNATURE?: string;
+  UNSUBSCRIBE_CUTOFF_ISO?: string;
+}) {
+  const flag = env.UNSUBSCRIBE_REQUIRE_SIGNATURE?.trim().toLowerCase();
+  return {
+    requireSignature: flag === 'true' || flag === '1',
+    cutoffIso: env.UNSUBSCRIBE_CUTOFF_ISO,
+  };
+}
+
 async function resolveSubscriber(
   encoded: string | null,
   signature: string | null,
-  secret: string | undefined
+  secret: string | undefined,
+  policy: { requireSignature?: boolean; cutoffIso?: string }
 ): Promise<{ email: string; encoded: string; signature: string | null } | Response> {
   if (!encoded) {
     return htmlResponse(renderUnsubscribePage({ kind: 'error', message: 'Invalid unsubscribe link.' }), 400);
@@ -42,7 +54,7 @@ async function resolveSubscriber(
     return htmlResponse(renderUnsubscribePage({ kind: 'error', message: 'Invalid unsubscribe link.' }), 400);
   }
 
-  const signatureOk = await verifyUnsubscribeSignature(email, signature, secret);
+  const signatureOk = await verifyUnsubscribeSignature(email, signature, secret, policy);
   if (!signatureOk) {
     return htmlResponse(renderUnsubscribePage({ kind: 'error', message: 'Invalid unsubscribe link.' }), 400);
   }
@@ -52,7 +64,12 @@ async function resolveSubscriber(
 
 export const GET: APIRoute = async ({ request, url, locals }) => {
   const { encoded, signature } = await readUnsubscribeParams(request, url);
-  const resolved = await resolveSubscriber(encoded, signature, locals.runtime.env.UNSUBSCRIBE_SECRET);
+  const resolved = await resolveSubscriber(
+    encoded,
+    signature,
+    locals.runtime.env.UNSUBSCRIBE_SECRET,
+    signaturePolicy(locals.runtime.env)
+  );
   if (resolved instanceof Response) return resolved;
 
   // GET never unsubscribes. Link scanners and prefetchers only see a confirmation form.
@@ -69,7 +86,12 @@ export const GET: APIRoute = async ({ request, url, locals }) => {
 
 export const POST: APIRoute = async ({ request, url, locals }) => {
   const { encoded, signature } = await readUnsubscribeParams(request, url);
-  const resolved = await resolveSubscriber(encoded, signature, locals.runtime.env.UNSUBSCRIBE_SECRET);
+  const resolved = await resolveSubscriber(
+    encoded,
+    signature,
+    locals.runtime.env.UNSUBSCRIBE_SECRET,
+    signaturePolicy(locals.runtime.env)
+  );
   if (resolved instanceof Response) return resolved;
 
   const db = locals.runtime.env.DB;

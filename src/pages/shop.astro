@@ -1,195 +1,759 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ShopProductCard from '../components/ShopProductCard.astro';
 import siteConfig from '../data/site-config.json';
 import {
-  AMAZON_CTA,
   AMAZON_DISCLOSURE,
   AMAZON_LINK_REL,
   AMAZON_TAG,
+  EBAY_COLLECTOR_ITEMS,
+  ILLUSTRATION_DISCLOSURE,
+  SEASONAL_FEATURE,
   SHOP_CATEGORIES,
+  SHOP_PRODUCTS,
+  SHOP_RECIPIENTS,
   amazonProductUrl,
-  productsInCategory,
+  ebayPartnerNetwork,
+  ourPickProducts,
+  productByAsin,
+  productIllustrationPath,
+  shopCollectionSchema,
 } from '../lib/shop';
 
 const amazonTag = siteConfig.monetization?.amazonTag || AMAZON_TAG;
-const ebayPartnerNetwork = siteConfig.monetization?.ebayPartnerNetwork ?? {
-  enabled: false,
-  campaignId: '',
-};
-
-const categoryStyles: Record<string, string> = {
-  maps: 'bg-primary/10 text-primary',
-  stickers: 'bg-secondary/20 text-accent',
-  journals: 'bg-amber-100 text-amber-900',
-  gifts: 'bg-emerald-100 text-emerald-900',
-};
+const ebayConfig = siteConfig.monetization?.ebayPartnerNetwork ?? ebayPartnerNetwork;
+const picks = ourPickProducts();
+const seasonal = productByAsin(SEASONAL_FEATURE.asin);
+const showCollectorShelf =
+  Boolean(ebayConfig.enabled && ebayConfig.campaignId) && EBAY_COLLECTOR_ITEMS.length > 0;
+const schema = shopCollectionSchema(siteConfig.url);
 ---
 
 <BaseLayout
   title="National Park Gift Shop"
   description="Shop scratch-off park maps, sticker packs, journals, guidebooks, and gifts for national park lovers. Check current prices on Amazon."
+  schema={schema}
 >
-  <section class="bg-primary text-white py-16">
-    <div class="container-site text-center">
-      <h1 class="text-4xl md:text-5xl font-display font-bold mb-4">
-        National Park Gift Shop
-      </h1>
-      <p class="text-xl text-white/90 max-w-2xl mx-auto">
-        Curated maps, stickers, journals, guidebooks, and gifts for people who love America's national parks.
-      </p>
-    </div>
-  </section>
-
-  <section class="bg-secondary/15 border-b border-secondary/30">
-    <div class="container-site py-4">
-      <p class="text-sm md:text-base text-gray-800 text-center font-medium">
-        {AMAZON_DISCLOSURE}
-        {' '}
-        <a href="/affiliate-disclosure" class="underline text-primary hover:text-primary-light">
-          Read our affiliate disclosure
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="bg-gray-50 py-6 border-b sticky top-16 md:top-20 z-40">
-    <div class="container-site">
-      <div class="flex gap-3 overflow-x-auto pb-2 -mb-2">
-        <a
-          href="#all"
-          data-filter="all"
-          class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shadow-sm bg-primary text-white"
-        >
-          All gifts
-        </a>
-        {SHOP_CATEGORIES.map((category) => (
-          <a
-            href={`#${category.id}`}
-            data-filter={category.id}
-            class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shadow-sm bg-white text-gray-700 hover:bg-primary hover:text-white"
-          >
-            {category.label}
-          </a>
-        ))}
-        <a
-          href="#vintage"
-          class="px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shadow-sm bg-white text-gray-700 hover:bg-primary hover:text-white"
-        >
-          Vintage finds
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-padding scroll-mt-36 md:scroll-mt-40" id="all">
-    <div class="container-site space-y-16">
-      {SHOP_CATEGORIES.map((category) => (
-        <div class="shop-category scroll-mt-36 md:scroll-mt-40" id={category.id} data-category={category.id}>
-          <div class="max-w-3xl mb-8">
-            <h2 class="text-3xl font-display font-bold text-gray-900 mb-3">
-              {category.heading}
-            </h2>
-            <p class="text-gray-600">{category.description}</p>
+  <div class="shop-page bg-[#FAF6EE] text-[#1F2933]">
+    <section class="border-b border-[#E5DEC9]">
+      <div class="container-site grid items-center gap-6 py-5 lg:grid-cols-2 lg:gap-12 lg:py-14">
+        <div class="relative order-1 mx-auto w-full max-w-2xl overflow-hidden rounded-[1.25rem] border border-[#E5DEC9] bg-[#F3EBDD] shadow-[0_18px_40px_rgba(30,77,43,0.08)] lg:order-2 lg:max-w-xl lg:rounded-[1.75rem]">
+          <img
+            src="/shop/hero-flatlay.svg"
+            alt="Illustration of an open parks map, stamped trail journal, sticker-covered canteen, compass, and pine sprig arranged as a gift flat-lay"
+            width="800"
+            height="600"
+            class="aspect-[16/9] h-auto w-full object-cover lg:aspect-[4/3]"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="pointer-events-none absolute left-3 top-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#1F2933]/60">
+            Illustration
+          </span>
+        </div>
+        <div class="order-2 lg:order-1">
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#B5532A] lg:mb-3">
+            Curated Park Gifts
+          </p>
+          <h1 class="font-display text-[2rem] font-bold leading-[1.1] text-[#1E4D2B] md:text-5xl">
+            Gifts for people who love the parks
+          </h1>
+          <p class="mt-3 max-w-xl text-base leading-relaxed text-[#3E4A54] lg:mt-4 lg:text-lg">
+            Scratch-off maps, trail journals, sticker bottles, and field guides chosen for first visits, road trips, and quiet nights at home.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3 lg:mt-6">
+            <a href="#catalog" class="btn-primary text-sm md:text-base">Browse all 28 gifts</a>
+            <a href="#our-picks" class="btn-outline text-sm md:text-base">See our top picks</a>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {productsInCategory(category.id).map((product) => (
-              <article class="product-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-                <div class="p-6 flex flex-col flex-grow">
-                  <span class:list={['text-xs font-medium px-2 py-0.5 rounded-full inline-block mb-3 self-start', categoryStyles[product.category]]}>
-                    {product.badge}
-                  </span>
-                  <h3 class="font-semibold text-gray-900 text-lg leading-snug mb-2">
-                    {product.name}
-                  </h3>
-                  <p class="text-sm text-gray-600 mb-5 flex-grow">
-                    {product.blurb}
-                  </p>
-                  <a
-                    href={amazonProductUrl(product.asin, amazonTag)}
-                    target="_blank"
-                    rel={AMAZON_LINK_REL}
-                    class="btn-primary text-center text-sm"
-                  >
-                    {AMAZON_CTA}
-                  </a>
-                </div>
-              </article>
+          <p class="mt-4 max-w-xl text-xs leading-relaxed text-[#5C6770] lg:mt-5 lg:text-sm">
+            {AMAZON_DISCLOSURE}
+            {' '}
+            {ILLUSTRATION_DISCLOSURE}
+            {' '}
+            <a href="/affiliate-disclosure" class="underline decoration-[#E5DEC9] underline-offset-2 hover:text-[#1E4D2B]">
+              Affiliate disclosure
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="shop-filters"
+      class="sticky top-16 z-40 box-border h-[60px] border-b border-[#E5DEC9] bg-[#FAF6EE]/95 backdrop-blur md:top-20 md:h-[72px]"
+    >
+      <div class="container-site flex h-full items-center gap-2 md:gap-3">
+        <div class="relative min-w-0 flex-1 md:w-[280px] md:flex-none lg:w-[300px]">
+          <label for="shop-search" class="sr-only">Search gifts</label>
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C6770]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="shop-search"
+            type="search"
+            placeholder="Search gifts..."
+            autocomplete="off"
+            class="h-10 w-full rounded-full border border-[#E5DEC9] bg-[#FFFCF6] py-2 pl-9 pr-10 text-sm text-[#1F2933] placeholder:text-[#7A858E] focus:border-[#1E4D2B] focus:outline-none focus:ring-2 focus:ring-[#1E4D2B]/20"
+          />
+          <button
+            type="button"
+            id="shop-search-clear"
+            class="absolute right-1.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#5C6770] hover:bg-[#F3EBDD] hover:text-[#1E4D2B]"
+            aria-label="Clear search"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="shop-filters-open"
+          class="relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#1E4D2B] bg-[#FFFCF6] px-3 text-sm font-semibold text-[#1E4D2B] md:hidden"
+          aria-expanded="false"
+          aria-controls="shop-filter-drawer"
+        >
+          Filters
+          <span
+            id="shop-filters-badge"
+            class="hidden min-w-5 rounded-full bg-[#1E4D2B] px-1.5 text-center text-[11px] font-bold leading-5 text-white"
+          >0</span>
+        </button>
+
+        <div class="relative hidden md:block">
+          <button
+            type="button"
+            id="shop-for-toggle"
+            class="inline-flex h-10 items-center gap-2 rounded-full border border-[#E5DEC9] bg-[#FFFCF6] px-3 text-sm font-semibold text-[#1F2933]"
+            aria-expanded="false"
+            aria-controls="shop-for-menu"
+            aria-haspopup="true"
+          >
+            <span class="text-[#5C6770]">For:</span>
+            <span id="shop-for-label">All gifts</span>
+          </button>
+          <div
+            id="shop-for-menu"
+            class="absolute left-0 top-[calc(100%+0.4rem)] z-50 hidden w-64 rounded-2xl border border-[#E5DEC9] bg-[#FFFCF6] p-2 shadow-lg"
+            role="group"
+            aria-label="Shop gifts by recipient"
+          >
+            <button type="button" class="shop-chip mb-1 w-full justify-start is-active" data-gift="all" aria-pressed="true">
+              All gifts
+            </button>
+            {SHOP_RECIPIENTS.map((recipient) => (
+              <button type="button" class="shop-chip mb-1 w-full justify-start" data-gift={recipient.id} aria-pressed="false">
+                {recipient.label}
+              </button>
             ))}
           </div>
         </div>
+
+        <div class="shop-chip-scroller relative hidden min-w-0 flex-1 md:block">
+          <div
+            class="flex items-center gap-1.5 overflow-x-auto"
+            role="group"
+            aria-label="Filter gifts by category"
+          >
+            <button type="button" class="shop-chip is-active" data-category="all" aria-pressed="true">All (<span data-count>{SHOP_PRODUCTS.length}</span>)</button>
+            {SHOP_CATEGORIES.map((category) => (
+              <button type="button" class="shop-chip" data-category={category.id} aria-pressed="false"><span class="lg:hidden">{category.label.split(' ')[0]}</span><span class="hidden lg:inline">{category.label}</span> (<span data-count>{SHOP_PRODUCTS.filter((product) => product.category === category.id).length}</span>)</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="hidden shrink-0 items-center gap-2 text-sm text-[#3E4A54] xl:flex">
+          <p id="shop-filter-summary" aria-live="polite">
+            {SHOP_PRODUCTS.length} gifts
+          </p>
+          <button
+            type="button"
+            id="shop-clear-filters"
+            class="hidden rounded-full border border-[#1E4D2B] px-3 py-1 text-xs font-semibold text-[#1E4D2B] hover:bg-[#1E4D2B] hover:text-white"
+          >
+            Clear filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div
+      id="shop-filter-drawer"
+      class="fixed inset-0 z-[60] hidden md:hidden"
+      hidden
+    >
+      <button type="button" class="absolute inset-0 bg-[#1F2933]/40" data-close-filters aria-label="Close filters"></button>
+      <div
+        class="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl border-t border-[#E5DEC9] bg-[#FAF6EE] p-5 shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shop-filter-drawer-title"
+      >
+        <div class="mb-4 flex items-center justify-between">
+          <h2 id="shop-filter-drawer-title" class="font-display text-2xl font-bold text-[#1E4D2B]">Filter gifts</h2>
+          <button type="button" class="rounded-full border border-[#E5DEC9] px-3 py-1 text-sm font-semibold text-[#1E4D2B]" data-close-filters>
+            Done
+          </button>
+        </div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A5A3C]">Recipient</p>
+        <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Shop gifts by recipient">
+          <button type="button" class="shop-chip is-active" data-gift="all" aria-pressed="true">All gifts</button>
+          {SHOP_RECIPIENTS.map((recipient) => (
+            <button type="button" class="shop-chip" data-gift={recipient.id} aria-pressed="false">
+              {recipient.label}
+            </button>
+          ))}
+        </div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A5A3C]">Category</p>
+        <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter gifts by category">
+          <button type="button" class="shop-chip is-active" data-category="all" aria-pressed="true">All (<span data-count>{SHOP_PRODUCTS.length}</span>)</button>
+          {SHOP_CATEGORIES.map((category) => (
+            <button type="button" class="shop-chip" data-category={category.id} aria-pressed="false">
+              {category.label} (<span data-count>{SHOP_PRODUCTS.filter((product) => product.category === category.id).length}</span>)
+            </button>
+          ))}
+        </div>
+        <div class="flex items-center justify-between gap-3 text-sm text-[#3E4A54]">
+          <p id="shop-filter-summary-mobile" aria-live="polite">Showing all {SHOP_PRODUCTS.length} gifts</p>
+          <button type="button" class="rounded-full border border-[#1E4D2B] px-3 py-1 text-xs font-semibold text-[#1E4D2B]" data-clear-filters>
+            Clear filters
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-chip-scroller relative md:hidden">
+    <div class="container-site flex gap-2 overflow-x-auto py-3" role="group" aria-label="Quick category filters">
+      <button type="button" class="shop-chip is-active" data-category="all" aria-pressed="true">All (<span data-count>{SHOP_PRODUCTS.length}</span>)</button>
+      {SHOP_CATEGORIES.map((category) => (
+        <button type="button" class="shop-chip" data-category={category.id} aria-pressed="false">
+          {category.label} (<span data-count>{SHOP_PRODUCTS.filter((product) => product.category === category.id).length}</span>)
+        </button>
       ))}
     </div>
-  </section>
+    </div>
 
-  <section class="bg-accent/5 section-padding scroll-mt-36 md:scroll-mt-40" id="vintage">
-    <div class="container-site">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-8 md:p-10">
-        <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-3">
-          Vintage and collectibles
-        </p>
-        <h2 class="text-3xl font-display font-bold text-gray-900 mb-4">
-          Vintage posters, patches, and park quarters
-        </h2>
-        {ebayPartnerNetwork.enabled && ebayPartnerNetwork.campaignId ? (
-          <p class="text-gray-600">
-            Browse collector listings for WPA-style posters, vintage souvenir patches, pin lots, and National Park quarter sets.
-          </p>
-        ) : (
-          <div class="space-y-4 text-gray-600">
-            <p>
-              New maps, stickers, journals, and guidebooks are listed above. Vintage WPA-style posters, older souvenir patches, pin lots, and complete National Park quarter sets are easier to find from collectors.
-            </p>
-            <p>
-              A curated vintage selection will appear in this section once those collector listings are ready. Until then, use the Amazon gifts above for maps, trackers, and trip keepsakes.
+    <section id="our-picks" class="shop-anchor border-y border-[#E5DEC9] bg-[#F3EBDD]">
+      <div class="container-site py-10 md:py-14">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#B5532A]">Our picks · 01–04</p>
+            <h2 class="mt-2 font-display text-3xl font-bold text-[#1E4D2B]">Four gifts we would wrap first</h2>
+            <p class="mt-2 text-[#3E4A54]">
+              An editorial short list: one map, one trail bottle, one passport, and one guidebook.
             </p>
           </div>
-        )}
+          <p class="hidden text-sm font-semibold uppercase tracking-[0.18em] text-[#1E4D2B] md:block">Editor’s shelf</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+          {picks.map((product) => (
+            <ShopProductCard product={product} amazonTag={amazonTag} eager pick />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-padding bg-white">
-    <div class="container-site text-center max-w-2xl mx-auto">
-      <h2 class="text-2xl font-display font-bold text-gray-900 mb-4">
-        Track the parks you visit
-      </h2>
-      <p class="text-gray-600 mb-6">
-        Use our free 63 park checklist alongside a scratch-off map or passport book, then come back when you are ready for the next trip.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="/checklist" class="btn-primary">Open the checklist</a>
-        <a href="/parks" class="btn-outline">Browse all parks</a>
+    {seasonal && (
+      <section id="seasonal-gift" class="shop-anchor bg-[#1E4D2B] text-[#FAF6EE]">
+        <div class="container-site grid items-center gap-8 py-10 md:grid-cols-2 md:py-14">
+          <div class="relative overflow-hidden rounded-[1.5rem] border border-[#2D6A3E] bg-[#F3EBDD]">
+            <img
+              src={productIllustrationPath(seasonal.asin)}
+              alt={seasonal.illustrationAlt}
+              width="800"
+              height="600"
+              class="aspect-[4/3] h-auto w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="pointer-events-none absolute bottom-3 left-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#1F2933]/60">
+              Illustration
+            </span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFB627]">
+              {SEASONAL_FEATURE.eyebrow}
+            </p>
+            <h2 class="mt-2 font-display text-3xl font-bold text-[#FAF6EE] md:text-4xl">
+              {SEASONAL_FEATURE.title}
+            </h2>
+            <p class="mt-4 text-[#D5E3D8]">{SEASONAL_FEATURE.body}</p>
+            <div class="mt-6 space-y-3">
+              <a
+                href={amazonProductUrl(seasonal.asin, amazonTag)}
+                target="_blank"
+                rel={AMAZON_LINK_REL}
+                class="inline-flex rounded-lg bg-[#F4A300] px-5 py-3 text-sm font-semibold text-[#1F2933] hover:bg-[#FFB627]"
+                aria-label={`Check price on Amazon for ${seasonal.name} (opens in new tab)`}
+              >
+                Check price on Amazon
+              </a>
+              <div class="flex flex-wrap gap-3">
+                {SEASONAL_FEATURE.guides.map((guide) => (
+                  <a href={guide.href} class="rounded-lg border-2 border-[#D5E3D8] px-5 py-3 text-sm font-semibold text-[#FAF6EE] hover:bg-[#15361D]">
+                    {guide.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section id="catalog" class="shop-anchor container-site py-10 md:py-14">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#B5532A]">The catalog</p>
+          <h2 id="catalog-heading" class="mt-2 font-display text-3xl font-bold text-[#1E4D2B]">Browse all 28 gifts</h2>
+        </div>
+        <p id="shop-filter-summary-inline" class="text-sm text-[#3E4A54] lg:hidden" aria-live="polite">
+          Showing all {SHOP_PRODUCTS.length} gifts
+        </p>
       </div>
-    </div>
-  </section>
+
+      <div
+        id="shop-grid"
+        class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4"
+      >
+        {SHOP_PRODUCTS.map((product, index) => (
+          <ShopProductCard
+            product={product}
+            amazonTag={amazonTag}
+            eager={index < 4}
+            anchor
+          />
+        ))}
+      </div>
+
+      <div
+        id="shop-empty"
+        class="mt-8 hidden rounded-2xl border border-[#E5DEC9] bg-[#FFFCF6] px-6 py-12 text-center"
+      >
+        <h3 class="font-display text-2xl font-bold text-[#1E4D2B]">No gifts match those filters</h3>
+        <p class="mx-auto mt-2 max-w-md text-[#3E4A54]">
+          Try a shorter search, or clear the recipient and category filters to see the full shop.
+        </p>
+        <button type="button" class="btn-primary mt-6 text-sm" data-clear-filters>
+          Clear filters
+        </button>
+      </div>
+    </section>
+
+    {showCollectorShelf && (
+      <section class="container-site pb-14">
+        <h2 class="font-display text-3xl font-bold text-[#1E4D2B]">Collector finds</h2>
+        <ul class="mt-4 space-y-2">
+          {EBAY_COLLECTOR_ITEMS.map((item) => (
+            <li>
+              <a href={item.url} rel="sponsored noopener noreferrer" target="_blank">{item.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="border-t border-[#E5DEC9] bg-[#FFFCF6] py-12">
+      <div class="container-site mx-auto max-w-2xl text-center">
+        <h2 class="font-display text-2xl font-bold text-[#1E4D2B] md:text-3xl">
+          Track the parks you visit
+        </h2>
+        <p class="mt-3 text-[#3E4A54]">
+          Use our free 63 park checklist alongside a scratch-off map or passport book, then come back when you are ready for the next trip.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="/checklist" class="btn-primary">Open the checklist</a>
+          <a href="/parks" class="btn-outline">Browse all parks</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
+<style is:global>
+  html {
+    scroll-padding-top: 140px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 160px;
+    }
+  }
+
+  #shop-search::-webkit-search-cancel-button,
+  #shop-search::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+</style>
+
+<style>
+  .shop-anchor {
+    scroll-margin-top: 8.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shop-anchor {
+      scroll-margin-top: 10rem;
+    }
+  }
+
+  .shop-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    border-radius: 999px;
+    border: 1.5px solid #E5DEC9;
+    background: #FFFCF6;
+    color: #1F2933;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .shop-chip:hover {
+    border-color: #1E4D2B;
+  }
+
+  .shop-chip.is-active {
+    border-color: #1E4D2B;
+    background: #1E4D2B;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px #1E4D2B;
+    font-weight: 700;
+  }
+
+  .shop-chip.is-active::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: #F4A300;
+  }
+
+  .shop-chip-scroller::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 2.5rem;
+    background: linear-gradient(to right, rgba(250, 246, 238, 0), #FAF6EE 72%);
+  }
+
+  .shop-card {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .shop-card-image {
+    transition: transform 220ms ease;
+  }
+
+  @media (hover: hover) {
+    .shop-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(30, 77, 43, 0.08);
+    }
+
+    .shop-card:hover .shop-card-image {
+      transform: scale(1.03);
+    }
+  }
+
+  .shop-card:focus-within {
+    outline: 2px solid #1E4D2B;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shop-card,
+    .shop-card-image {
+      transition: none;
+    }
+
+    .shop-card:hover,
+    .shop-card:hover .shop-card-image {
+      transform: none;
+    }
+  }
+</style>
+
 <script>
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const categories = document.querySelectorAll('.shop-category');
+  import { matchesSearch, normalizeSearchQuery } from '../lib/shop-search';
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', (event) => {
-      const filter = btn.getAttribute('data-filter');
-      if (!filter) return;
+  const CATEGORY_IDS = ['maps', 'stickers', 'journals', 'gifts'];
+  const GIFT_IDS = ['first-time', 'road-tripper', 'kids', 'collector', 'stocking', 'coffee-table'];
+  const GIFT_LABELS: Record<string, string> = {
+    all: 'All gifts',
+    'first-time': 'First-time visitor',
+    'road-tripper': 'Road tripper',
+    kids: 'Kids & families',
+    collector: 'Collector',
+    stocking: 'Small gifts & stocking stuffers',
+    'coffee-table': 'Coffee table',
+  };
 
-      event.preventDefault();
+  const searchInput = document.getElementById('shop-search') as HTMLInputElement | null;
+  const searchClear = document.getElementById('shop-search-clear');
+  const summary = document.getElementById('shop-filter-summary');
+  const summaryMobile = document.getElementById('shop-filter-summary-mobile');
+  const summaryInline = document.getElementById('shop-filter-summary-inline');
+  const clearBtn = document.getElementById('shop-clear-filters');
+  const emptyState = document.getElementById('shop-empty');
+  const picksSection = document.getElementById('our-picks');
+  const seasonalSection = document.getElementById('seasonal-gift');
+  const catalogCards = Array.from(document.querySelectorAll<HTMLElement>('#shop-grid .shop-card'));
+  const catalogHeading = document.getElementById('catalog-heading');
+  const giftButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gift]'));
+  const categoryButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-category]'));
+  const forToggle = document.getElementById('shop-for-toggle');
+  const forMenu = document.getElementById('shop-for-menu');
+  const forLabel = document.getElementById('shop-for-label');
+  const filtersOpen = document.getElementById('shop-filters-open');
+  const filtersBadge = document.getElementById('shop-filters-badge');
+  const drawer = document.getElementById('shop-filter-drawer');
 
-      filterBtns.forEach((b) => {
-        b.classList.remove('bg-primary', 'text-white');
-        b.classList.add('bg-white', 'text-gray-700');
-      });
-      btn.classList.remove('bg-white', 'text-gray-700');
-      btn.classList.add('bg-primary', 'text-white');
+  const state = {
+    qRaw: '',
+    gift: 'all',
+    category: 'all',
+  };
 
-      categories.forEach((section) => {
-        const category = section.getAttribute('data-category');
-        const show = filter === 'all' || category === filter;
-        (section as HTMLElement).style.display = show ? '' : 'none';
-      });
+  function queryForMatch() {
+    return normalizeSearchQuery(state.qRaw);
+  }
 
-      const targetId = filter === 'all' ? 'all' : filter;
-      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function readStateFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const gift = params.get('gift') || 'all';
+    const category = params.get('category') || 'all';
+    state.qRaw = params.get('q') || '';
+    state.gift = GIFT_IDS.includes(gift) ? gift : 'all';
+    state.category = CATEGORY_IDS.includes(category) ? category : 'all';
+  }
+
+  function writeStateToUrl(push: boolean) {
+    const params = new URLSearchParams();
+    const q = queryForMatch();
+    if (state.category !== 'all') params.set('category', state.category);
+    if (state.gift !== 'all') params.set('gift', state.gift);
+    if (q) params.set('q', q);
+    const query = params.toString();
+    const next = `${window.location.pathname}${query ? `?${query}` : ''}`;
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (next === current) return;
+    if (push) history.pushState({ shop: true }, '', next);
+    else history.replaceState({ shop: true }, '', next);
+  }
+
+  function matches(card: HTMLElement) {
+    const categoryOk = state.category === 'all' || card.dataset.category === state.category;
+    const giftOk = state.gift === 'all' || (card.dataset.recipients || '').split(' ').includes(state.gift);
+    const queryOk = matchesSearch(card.dataset.search || '', state.qRaw);
+    return categoryOk && giftOk && queryOk;
+  }
+
+  function setPressed(buttons: HTMLButtonElement[], attr: string, value: string) {
+    buttons.forEach((button) => {
+      const active = button.getAttribute(attr) === value;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+  }
+
+  function updateCounts() {
+    categoryButtons.forEach((button) => {
+      const id = button.getAttribute('data-category') || 'all';
+      const count = catalogCards.filter((card) => {
+        const categoryOk = id === 'all' || card.dataset.category === id;
+        const giftOk = state.gift === 'all' || (card.dataset.recipients || '').split(' ').includes(state.gift);
+        const queryOk = matchesSearch(card.dataset.search || '', state.qRaw);
+        return categoryOk && giftOk && queryOk;
+      }).length;
+      const countEl = button.querySelector('[data-count]');
+      if (countEl) countEl.textContent = String(count);
+    });
+  }
+
+  function activeFilterCount() {
+    return Number(state.category !== 'all') + Number(state.gift !== 'all') + Number(Boolean(queryForMatch()));
+  }
+
+  function setSummary(text: string) {
+    if (summary) {
+      summary.textContent = text.startsWith('Showing all ')
+        ? `${catalogCards.length} gifts`
+        : text.replace(/^Showing /, '');
+    }
+    if (summaryMobile) summaryMobile.textContent = text;
+    if (summaryInline) summaryInline.textContent = text;
+  }
+
+  function applyFilters(pushHistory: boolean, scrollToResults = false, syncInput = false) {
+    const filtersActive =
+      state.category !== 'all' ||
+      state.gift !== 'all' ||
+      Boolean(state.qRaw.trim());
+    let visible = 0;
+
+    catalogCards.forEach((card) => {
+      const show = matches(card);
+      card.hidden = !show;
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    picksSection?.classList.toggle('hidden', filtersActive);
+    seasonalSection?.classList.toggle('hidden', filtersActive);
+    emptyState?.classList.toggle('hidden', visible !== 0);
+    clearBtn?.classList.toggle('hidden', !filtersActive);
+    searchClear?.classList.toggle('hidden', !state.qRaw);
+    searchClear?.classList.toggle('flex', Boolean(state.qRaw));
+
+    if (syncInput && searchInput && searchInput.value !== state.qRaw) {
+      searchInput.value = state.qRaw;
+    }
+
+    setPressed(giftButtons, 'data-gift', state.gift);
+    setPressed(categoryButtons, 'data-category', state.category);
+    if (forLabel) forLabel.textContent = GIFT_LABELS[state.gift] || 'All gifts';
+    updateCounts();
+
+    const count = activeFilterCount();
+    if (filtersBadge) {
+      filtersBadge.textContent = String(count);
+      filtersBadge.classList.toggle('hidden', count === 0);
+    }
+
+    let summaryText = `Showing all ${catalogCards.length} gifts`;
+    if (filtersActive && visible === 0) summaryText = 'No gifts match the current filters';
+    else if (filtersActive) summaryText = `Showing ${visible} of ${catalogCards.length} gifts`;
+    setSummary(summaryText);
+
+    if (catalogHeading) {
+      catalogHeading.textContent = filtersActive
+        ? `${visible} matching gift${visible === 1 ? '' : 's'}`
+        : 'Browse all 28 gifts';
+    }
+
+    writeStateToUrl(pushHistory);
+
+    if (filtersActive && scrollToResults) {
+      document.getElementById('catalog')?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+  }
+
+  function closeForMenu() {
+    forMenu?.classList.add('hidden');
+    forToggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.hidden = false;
+    drawer.classList.remove('hidden');
+    filtersOpen?.setAttribute('aria-expanded', 'true');
+    drawer.querySelector<HTMLButtonElement>('[data-close-filters]')?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.hidden = true;
+    drawer.classList.add('hidden');
+    filtersOpen?.setAttribute('aria-expanded', 'false');
+    filtersOpen?.focus();
+  }
+
+  function resetFilters() {
+    state.qRaw = '';
+    state.gift = 'all';
+    state.category = 'all';
+    if (searchInput) searchInput.value = '';
+    applyFilters(true, false, true);
+    if (drawer && !drawer.hidden) {
+      drawer.hidden = true;
+      drawer.classList.add('hidden');
+      filtersOpen?.setAttribute('aria-expanded', 'false');
+    }
+    searchInput?.focus();
+  }
+
+  readStateFromUrl();
+  applyFilters(false, false, true);
+
+  searchInput?.addEventListener('input', () => {
+    state.qRaw = searchInput.value;
+    applyFilters(true, false, false);
+  });
+
+  searchClear?.addEventListener('click', () => {
+    state.qRaw = '';
+    if (searchInput) searchInput.value = '';
+    applyFilters(true, false, true);
+    searchInput?.focus();
+  });
+
+  giftButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.gift = button.getAttribute('data-gift') || 'all';
+      closeForMenu();
+      applyFilters(true, true);
+    });
+  });
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.category = button.getAttribute('data-category') || 'all';
+      applyFilters(true, true);
+    });
+  });
+
+  clearBtn?.addEventListener('click', resetFilters);
+  document.querySelectorAll('[data-clear-filters]').forEach((button) => {
+    button.addEventListener('click', resetFilters);
+  });
+
+  forToggle?.addEventListener('click', () => {
+    const open = forMenu?.classList.contains('hidden');
+    forMenu?.classList.toggle('hidden', !open);
+    forToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  filtersOpen?.addEventListener('click', openDrawer);
+  document.querySelectorAll('[data-close-filters]').forEach((button) => {
+    button.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (drawer && !drawer.hidden) {
+      closeDrawer();
+      return;
+    }
+    if (forMenu && !forMenu.classList.contains('hidden')) {
+      closeForMenu();
+      forToggle?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node | null;
+    if (!forMenu || !forToggle || forMenu.classList.contains('hidden')) return;
+    if (forMenu.contains(target) || forToggle.contains(target)) return;
+    closeForMenu();
+  });
+
+  window.addEventListener('popstate', () => {
+    readStateFromUrl();
+    applyFilters(false, false, true);
   });
 </script>
