@@ -15,6 +15,8 @@ const GUIDES_DIR = new URL('../src/content/guides/', import.meta.url);
 const PUBLISHED_SLUGS = [
   'best-us-national-parks-january-2027',
   '2027-national-park-reservations-permit-deadlines-tracker',
+  '2027-national-park-pass-and-entrance-fee-guide',
+  'best-us-national-parks-february-2027',
 ] as const;
 
 function loadGuideFiles() {
@@ -29,7 +31,7 @@ function loadGuideFiles() {
 describe('published guide articles', () => {
   const guides = loadGuideFiles();
 
-  it('publishes both approved guide slugs', () => {
+  it('publishes all approved guide slugs', () => {
     const slugs = guides.map((guide) => guide.data.slug).sort();
     assert.deepEqual(slugs, [...PUBLISHED_SLUGS].sort());
   });
@@ -69,6 +71,40 @@ describe('published guide articles', () => {
     assert.match(tracker.body, /\/guides\/best-us-national-parks-january-2027/);
     assert.match(tracker.body, /\[shop\]\(\/shop\)/);
     assert.match(tracker.body, /\[63 National Parks Checklist\]\(\/checklist\)/);
+
+    const passGuide = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[2]);
+    const february = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[3]);
+    assert.ok(passGuide);
+    assert.ok(february);
+
+    assert.match(passGuide.body, /## America the Beautiful passes at a glance/);
+    assert.match(passGuide.body, /\$80/);
+    assert.match(passGuide.body, /\$250/);
+    assert.match(passGuide.body, /\$100 per person/);
+    assert.match(passGuide.body, /## Frequently asked questions/);
+    assert.match(passGuide.body, /\[shop\]\(\/shop\)/);
+    assert.match(
+      passGuide.body,
+      /\/guides\/best-us-national-parks-february-2027/
+    );
+
+    assert.match(february.body, /Below are 11 national parks that work well in February/);
+    assert.equal(february.body.includes('Below are 10 national parks'), false);
+    assert.match(february.body, /## Quick comparison: best national parks in February/);
+    assert.match(february.body, /\| \[Death Valley\]\(\/parks\/death-valley\)/);
+    assert.match(february.body, /\| \[Grand Canyon\]\(\/parks\/grand-canyon\) \(South Rim\)/);
+    assert.match(february.body, /## Frequently asked questions/);
+    assert.match(february.body, /\[shop\]\(\/shop\)/);
+    assert.match(
+      february.body,
+      /\/guides\/2027-national-park-pass-and-entrance-fee-guide/
+    );
+  });
+
+  it('keeps comparison-table park names from breaking mid-word', () => {
+    const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+    assert.equal(css.includes('.guide-article td a'), true);
+    assert.equal(css.includes('white-space: nowrap'), true);
   });
 
   it('does not introduce em dashes or /gear links in the articles', () => {
@@ -116,12 +152,33 @@ describe('guide routes', () => {
     assert.equal(source.includes('if (!entry'), true);
   });
 
-  it('features both articles on the guides index', () => {
+  it('features all published articles on the guides index', () => {
     const source = readFileSync(new URL('../src/pages/guides.astro', import.meta.url), 'utf8');
     assert.equal(source.includes("getCollection('guides')"), true);
     assert.equal(source.includes('guidePath(guide.data.slug)'), true);
     assert.equal(source.includes('first-time-visitor'), true);
     assert.equal(source.includes('utah-mighty-five'), true);
+    assert.equal(source.includes('$80 annual pass'), false);
+    assert.equal(source.includes('the $80 annual pass pays for itself'), false);
+    assert.equal(
+      source.includes('Yosemite, Glacier, Rocky Mountain, and Arches now require timed entry'),
+      false
+    );
+    assert.equal(source.includes('$80'), true);
+    assert.equal(source.includes('$250'), true);
+    assert.equal(source.includes('$100 per-person'), true);
+    assert.equal(
+      source.includes('/guides/2027-national-park-pass-and-entrance-fee-guide'),
+      true
+    );
+    assert.equal(
+      source.includes('/guides/2027-national-park-reservations-permit-deadlines-tracker'),
+      true
+    );
+    assert.equal(source.includes('Glacier announced that vehicle reservations will not be required'), true);
+    assert.equal(source.includes('Yosemite and Arches dropped timed entry in 2026'), true);
+    assert.equal(source.includes('\u2014'), false);
+    assert.equal(source.includes('/gear'), false);
   });
 });
 
@@ -152,5 +209,25 @@ describe('sitemap, footer, and navigation', () => {
     assert.equal(layout.includes('/gear'), false);
     assert.equal(footer.includes("href: '/shop'"), true);
     assert.equal(nav.includes("href: '/shop'"), true);
+  });
+});
+
+describe('approved drip email source files', () => {
+  it('keeps emails 8, 10, and 22 aligned with the updated shop and pass copy', () => {
+    const email8 = readFileSync(new URL('../emails/drip/08-gear-essentials.html', import.meta.url), 'utf8');
+    const email10 = readFileSync(new URL('../emails/drip/10-shop-tease.html', import.meta.url), 'utf8');
+    const email22 = readFileSync(new URL('../emails/drip/22-annual-pass.html', import.meta.url), 'utf8');
+
+    assert.equal(email8.includes('https://bestusnationalparks.com/shop'), true);
+    assert.equal(email8.includes('/gear'), false);
+    assert.equal(email8.includes('Shop Park Trip Essentials'), true);
+
+    assert.equal(email10.includes('Park gifts and trip essentials, all in one place'), true);
+    assert.equal(email10.includes('https://bestusnationalparks.com/shop'), true);
+    assert.equal(email10.includes('Coming soon: National park badge merch'), false);
+
+    assert.equal(email22.includes('$250'), true);
+    assert.equal(email22.includes('$100 nonresident fee per person'), true);
+    assert.equal(email22.includes('For U.S. residents, the pass costs'), true);
   });
 });

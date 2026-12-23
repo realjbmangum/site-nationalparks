@@ -131,6 +131,13 @@
     word-break: break-word;
   }
 
+  .guide-article td a,
+  .guide-article th a {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+  }
+
   .guide-article li,
   .guide-article p {
     overflow-wrap: anywhere;
