@@ -120,11 +120,17 @@ async function processDrip(
       .replace(/\{\{EMAIL_NUMBER\}\}/g, String(nextEmail));
 
     if (testMode) {
-      console.log(`[TEST] Would send email ${nextEmail} to ${sub.email} (day ${daysSinceSignup}/${daysRequired})`);
+      console.log(`[TEST] Would send email ${nextEmail} to subscriber ${sub.id} (day ${daysSinceSignup}/${daysRequired})`);
       sent++;
     } else {
       try {
-        await sendEmail(env.SENDGRID_API_KEY, sub.email, emailData.subject, personalizedHtml);
+        await sendEmail(
+          env.SENDGRID_API_KEY,
+          sub.email,
+          emailData.subject,
+          personalizedHtml,
+          unsubscribeUrl
+        );
 
         await env.DB.prepare(
           'UPDATE newsletter_subscribers SET drip_position = ? WHERE id = ?'
@@ -133,7 +139,7 @@ async function processDrip(
         sent++;
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Unknown error';
-        errors.push(`Failed to send email ${nextEmail} to ${sub.email}: ${msg}`);
+        errors.push(`Failed to send email ${nextEmail} for subscriber ${sub.id}: ${msg}`);
       }
     }
 
@@ -150,7 +156,8 @@ async function sendEmail(
   apiKey: string,
   to: string,
   subject: string,
-  html: string
+  html: string,
+  unsubscribeUrl: string
 ): Promise<void> {
   const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
     method: 'POST',
@@ -163,6 +170,10 @@ async function sendEmail(
       from: { email: FROM_EMAIL, name: FROM_NAME },
       subject,
       content: [{ type: 'text/html', value: html }],
+      headers: {
+        'List-Unsubscribe': `<${unsubscribeUrl}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
     }),
   });
 

@@ -59,12 +59,19 @@ export async function verifyUnsubscribeSignature(
     // Secret is not configured yet: rely on POST confirmation for CSRF/scanner protection.
     return true;
   }
-  if (!signature) {
-    // Legacy unsigned links from already-sent drip emails still work after the user confirms.
-    return true;
+
+  const provided = signature?.trim() ?? '';
+  if (provided) {
+    // A non-empty `s` must match the HMAC. Never fall back to unsigned handling
+    // when a caller supplies a signature that does not verify.
+    const expected = await signUnsubscribeEmail(email, secret);
+    return timingSafeEqualHex(expected, provided.toLowerCase());
   }
-  const expected = await signUnsubscribeEmail(email, secret);
-  return timingSafeEqualHex(expected, signature.toLowerCase());
+
+  // Grace window: unsigned links from already-sent drip emails still work after
+  // the user confirms. Once UNSUBSCRIBE_SECRET is set in Cloudflare Pages and
+  // workers/drip-sender, unsigned links should also be rejected after that window.
+  return true;
 }
 
 export async function buildUnsubscribeUrl(

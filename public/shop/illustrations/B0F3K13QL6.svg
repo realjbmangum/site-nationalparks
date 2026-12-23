@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#F3EBDD"/>
+  <ellipse cx="400" cy="492" rx="176" ry="18" fill="#1F2933" opacity="0.10"/>
+  
+    <rect x="196" y="108" width="408" height="368" rx="10" fill="#8A5A3C" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="214" y="126" width="372" height="332" rx="6" fill="#C4A574" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M268 248 C276 214 318 206 348 222 C372 196 430 198 458 224 C500 214 536 236 542 268 C548 304 522 328 492 322 C478 348 430 356 392 340 C350 356 300 340 286 312 C262 304 256 274 268 248 Z" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M292 268 C310 250 338 252 352 270" fill="none" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="318" cy="268" r="7" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="392" cy="292" r="7" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="454" cy="258" r="7" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="360" cy="318" r="7" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="248" y="392" width="304" height="42" rx="4" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M266 413 H400 M266 424 H360" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="318" cy="248" r="5" fill="#B5532A"/>
+    <rect x="316" y="214" width="4" height="34" fill="#1F2933" opacity="0.8"/>
+    <circle cx="454" cy="238" r="5" fill="#F4A300"/>
+    <rect x="452" y="204" width="4" height="34" fill="#1F2933" opacity="0.8"/>
+  
+</svg>

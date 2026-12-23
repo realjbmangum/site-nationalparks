@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#F3EBDD"/>
+  <ellipse cx="400" cy="492" rx="176" ry="18" fill="#1F2933" opacity="0.10"/>
+  
+    <rect x="300" y="150" width="150" height="300" rx="34" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="318" y="178" width="114" height="230" rx="18" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(375 300) scale(0.85)">
+    <polygon points="0,-28 12,-8 6,-8 16,10 8,10 18,28 -18,28 -8,10 -16,10 -6,-8 -12,-8" fill="#FFB627" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-3" y="28" width="6" height="10" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <rect x="318" y="118" width="114" height="36" rx="12" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="360" y="86" width="16" height="40" rx="6" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="470" y="168" width="78" height="28" rx="12" fill="#8A5A3C" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="492" y="148" width="34" height="24" rx="8" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="214" y="300" width="78" height="96" rx="8" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="236" cy="328" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="268" cy="328" r="12" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="236" cy="364" r="12" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="268" cy="364" r="12" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="500" y="320" width="78" height="96" rx="8" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="522" cy="348" r="12" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="554" cy="348" r="12" fill="#FFB627" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="522" cy="384" r="12" fill="#8A5A3C" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="554" cy="384" r="12" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  
+</svg>

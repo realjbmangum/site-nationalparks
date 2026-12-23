@@ -14,6 +14,8 @@ const FROM_EMAIL = 'hello@bestusnationalparks.com';
 const FROM_NAME = 'Best US National Parks';
 const SITE_URL = 'https://bestusnationalparks.com';
 
+const GENERIC_SUCCESS = { success: true };
+
 export const POST: APIRoute = async ({ request, locals }) => {
   const headers = {
     'Content-Type': 'application/json',
@@ -40,10 +42,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // Bots that fill hidden fields get a fake success and no email is sent.
     if (isHoneypotTriggered(body.company_website)) {
-      return new Response(
-        JSON.stringify({ success: true, alreadySubscribed: false }),
-        { status: 200, headers }
-      );
+      return new Response(JSON.stringify(GENERIC_SUCCESS), { status: 200, headers });
     }
 
     const email = parseSubscribeEmail(body.email);
@@ -65,6 +64,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
           { status: 400, headers }
         );
       }
+    } else if (!import.meta.env.DEV) {
+      // Fail closed outside local development when the secret is missing.
+      return new Response(
+        JSON.stringify({ success: false, error: 'Please complete the verification challenge and try again.' }),
+        { status: 503, headers }
+      );
     }
 
     const db = locals.runtime.env.DB;
@@ -77,7 +82,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // Send welcome email immediately for new subscribers
+    // Send welcome email immediately for new subscribers only.
     if (!result.alreadySubscribed) {
       const apiKey = locals.runtime.env.SENDGRID_API_KEY;
       if (apiKey) {
@@ -107,6 +112,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
                 from: { email: FROM_EMAIL, name: FROM_NAME },
                 subject: emailData.subject,
                 content: [{ type: 'text/html', value: personalizedHtml }],
+                headers: {
+                  'List-Unsubscribe': `<${unsubscribeUrl}>`,
+                  'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+                },
               }),
             });
 
@@ -123,13 +132,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        alreadySubscribed: result.alreadySubscribed || false,
-      }),
-      { status: 200, headers }
-    );
+    return new Response(JSON.stringify(GENERIC_SUCCESS), { status: 200, headers });
   } catch {
     return new Response(
       JSON.stringify({ success: false, error: 'Something went wrong. Please try again.' }),

@@ -63,6 +63,12 @@ describe('unsubscribe tokens', () => {
     assert.equal(await verifyUnsubscribeSignature('reader@example.com', null, 'configured-secret'), true);
   });
 
+  it('rejects a non-empty signature that does not match the configured HMAC', async () => {
+    const secret = 'configured-secret';
+    assert.equal(await verifyUnsubscribeSignature('reader@example.com', 'deadbeef', secret), false);
+    assert.equal(await verifyUnsubscribeSignature('reader@example.com', '00'.repeat(32), secret), false);
+  });
+
   it('adds a signature to generated unsubscribe URLs when a secret is set', async () => {
     const url = await buildUnsubscribeUrl('https://bestusnationalparks.com', 'reader@example.com', 'secret');
     const parsed = new URL(url);

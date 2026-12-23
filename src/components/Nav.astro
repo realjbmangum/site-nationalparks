@@ -39,16 +39,16 @@ const currentPath = Astro.url.pathname;
 
       <!-- Search Button -->
       <div class="flex items-center gap-4">
-        <button
-          type="button"
+        <a
+          href="/search"
           class="p-2 text-gray-600 hover:text-primary transition-colors"
           aria-label="Search parks"
           id="search-toggle"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-        </button>
+        </a>
 
         <!-- Mobile Menu Button -->
         <button
@@ -59,7 +59,7 @@ const currentPath = Astro.url.pathname;
           aria-controls="mobile-menu"
           id="mobile-menu-toggle"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -90,9 +90,22 @@ const currentPath = Astro.url.pathname;
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  function setMenuOpen(open: boolean) {
+    if (!mobileMenuToggle || !mobileMenu) return;
+    mobileMenuToggle.setAttribute('aria-expanded', open.toString());
+    mobileMenuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mobileMenu.classList.toggle('hidden', !open);
+  }
+
   mobileMenuToggle?.addEventListener('click', () => {
     const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
-    mobileMenuToggle.setAttribute('aria-expanded', (!isExpanded).toString());
-    mobileMenu?.classList.toggle('hidden');
+    setMenuOpen(!isExpanded);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (mobileMenuToggle?.getAttribute('aria-expanded') !== 'true') return;
+    setMenuOpen(false);
+    mobileMenuToggle.focus();
   });
 </script>

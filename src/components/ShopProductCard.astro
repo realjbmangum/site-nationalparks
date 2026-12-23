@@ -1,0 +1,74 @@
+---
+import {
+  AMAZON_CTA,
+  AMAZON_LINK_REL,
+  amazonProductUrl,
+  categoryLabel,
+  productIllustrationPath,
+  type ShopProduct,
+} from '../lib/shop';
+
+interface Props {
+  product: ShopProduct;
+  amazonTag: string;
+  eager?: boolean;
+  pick?: boolean;
+}
+
+const { product, amazonTag, eager = false, pick = false } = Astro.props;
+const href = amazonProductUrl(product.asin, amazonTag);
+const imageSrc = productIllustrationPath(product.asin);
+---
+
+<article
+  class="shop-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5DEC9] bg-[#FFFCF6] shadow-[0_1px_0_rgba(31,41,51,0.04)]"
+  data-asin={product.asin}
+  data-category={product.category}
+  data-recipients={product.recipients.join(' ')}
+  data-search={`${product.name} ${product.blurb} ${categoryLabel(product.category)}`.toLowerCase()}
+>
+  <div class="relative aspect-[4/3] overflow-hidden bg-[#F3EBDD]">
+    <img
+      src={imageSrc}
+      alt={product.illustrationAlt}
+      width="800"
+      height="600"
+      class="shop-card-image h-full w-full object-cover"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+    <span class="pointer-events-none absolute bottom-2 right-2 rounded bg-[#FFFCF6]/90 px-1.5 py-0.5 text-[11px] font-medium tracking-wide text-[#1F2933]/80">
+      Illustration
+    </span>
+    {pick && (
+      <span class="absolute left-3 top-3 rounded-full border border-[#1E4D2B] bg-[#FFFCF6] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1E4D2B]">
+        Our pick
+      </span>
+    )}
+  </div>
+  <div class="flex flex-1 flex-col p-4 sm:p-5">
+    <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A5A3C]">
+      {categoryLabel(product.category)}
+    </p>
+    <h3 class="font-display text-lg font-semibold leading-snug text-[#1F2933] sm:text-xl">
+      {product.name}
+    </h3>
+    <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-[#3E4A54]">
+      {product.blurb}
+    </p>
+    <a
+      href={href}
+      target="_blank"
+      rel={AMAZON_LINK_REL}
+      class="shop-card-link mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4D2B] after:absolute after:inset-0"
+      aria-label={`Check price on Amazon for ${product.name} (opens in new tab)`}
+    >
+      {AMAZON_CTA}
+      <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M6 3.5H3.5A1.5 1.5 0 0 0 2 5v7.5A1.5 1.5 0 0 0 3.5 14H11a1.5 1.5 0 0 0 1.5-1.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M9 2.5h4.5V7M13.2 2.8 7.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</article>

@@ -17,6 +17,16 @@ export default {
         },
         // Accent - Earth Brown
         accent: '#5B3A29',
+        paper: {
+          light: '#FAF6EE',
+          stage: '#F3EBDD',
+          card: '#FFFCF6',
+          border: '#E5DEC9',
+        },
+        ink: '#1F2933',
+        sky: '#7FA3B5',
+        canyon: '#B5532A',
+        leather: '#8A5A3C',
         // Difficulty badges
         easy: '#059669',
         moderate: '#D97706',

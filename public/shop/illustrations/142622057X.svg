@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <rect width="800" height="600" fill="#F3EBDD"/>
+  <ellipse cx="400" cy="492" rx="176" ry="18" fill="#1F2933" opacity="0.10"/>
+  
+    <path d="M140 176 C240 150 330 176 400 198 C470 176 560 150 660 176 V430 C560 404 470 430 400 452 C330 430 240 404 140 430 Z" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M400 198 V452" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="176" y="214" width="190" height="170" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M196 300 C220 260 250 250 280 280 C310 250 340 262 356 300 C350 340 310 360 270 356 C220 360 190 336 196 300 Z" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="250" cy="300" r="6" fill="#F4A300"/>
+    <circle cx="300" cy="322" r="6" fill="#B5532A"/>
+    <rect x="434" y="214" width="190" height="170" fill="#F3EBDD" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="450,340 485,286 520,340" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="510,340 555,266 600,340" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(590 342) scale(0.6)">
+    <polygon points="0,-28 12,-8 6,-8 16,10 8,10 18,28 -18,28 -8,10 -16,10 -6,-8 -12,-8" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-3" y="28" width="6" height="10" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M176 404 H360 M434 404 H610" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  
+</svg>
