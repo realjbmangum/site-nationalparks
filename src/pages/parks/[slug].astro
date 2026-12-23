@@ -26,6 +26,7 @@ import { getCachedNPSData } from '../../lib/nps-cache';
 import siteConfig from '../../data/site-config.json';
 import AdSlot from '../../components/AdSlot.astro';
 import { notFound } from '../../lib/not-found';
+import { parkFullName, parkH1, parkMetaDescription, parkPageTitle } from '../../lib/park-seo';
 
 // Get runtime environment
 const runtime = Astro.locals.runtime.env;
@@ -139,8 +140,8 @@ function formatVisitors(count: number): string {
 const parkSchema = {
   '@context': 'https://schema.org',
   '@type': 'TouristAttraction',
-  name: `${park.name} National Park`,
-  description: park.description || park.ai_description,
+  name: parkFullName(park.name),
+  description: parkMetaDescription(park),
   image: park.photo_url,
   url: `${siteConfig.url}/parks/${park.slug}`,
   geo: {
@@ -162,8 +163,9 @@ const defaultImage = 'https://images.unsplash.com/photo-1469474968028-56623f02e4
 ---
 
 <BaseLayout
-  title={`${park.name} National Park`}
-  description={park.description || `Explore ${park.name} National Park in ${park.state}. Plan your visit with guides, tips, and essential information.`}
+  title={parkPageTitle(park)}
+  titleAbsolute
+  description={parkMetaDescription(park)}
   image={park.photo_url || defaultImage}
   schema={parkSchema}
 >
@@ -174,7 +176,7 @@ const defaultImage = 'https://images.unsplash.com/photo-1469474968028-56623f02e4
   <section class="relative h-[60vh] md:h-[70vh] overflow-hidden">
     <img
       src={park.photo_url || defaultImage}
-      alt={`${park.name} National Park`}
+      alt={parkFullName(park.name)}
       class="w-full h-full object-cover"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
@@ -190,7 +192,7 @@ const defaultImage = 'https://images.unsplash.com/photo-1469474968028-56623f02e4
           <a href={`/states/${park.state.toLowerCase().replace(/\s/g, '-')}`} class="hover:text-white">{park.state}</a>
         </nav>
         <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-4">
-          {park.name}
+          {parkH1(park.name)}
         </h1>
         <div class="flex flex-wrap items-center gap-4">
           <span class={`badge ${difficulty.class}`}>{difficulty.label}</span>
@@ -218,7 +220,7 @@ const defaultImage = 'https://images.unsplash.com/photo-1469474968028-56623f02e4
         <section>
           <h2 class="text-2xl font-display font-bold text-gray-900 mb-4">Overview</h2>
           <p class="text-gray-700 text-lg leading-relaxed">
-            {park.description || park.ai_description || `${park.name} National Park is located in ${park.state} and welcomes millions of visitors each year.`}
+            {park.description || park.ai_description || `${parkFullName(park.name)} is located in ${park.state} and welcomes millions of visitors each year.`}
           </p>
         </section>
 
