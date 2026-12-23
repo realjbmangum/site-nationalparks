@@ -30,6 +30,10 @@
   "monetization": {
     "ga4Id": "G-WG2965ESY2",
     "adsenseId": "ca-pub-2962780862577949",
-    "amazonTag": "jbmangum27-20"
+    "amazonTag": "jbmangum27-20",
+    "ebayPartnerNetwork": {
+      "enabled": false,
+      "campaignId": ""
+    }
   }
 }
