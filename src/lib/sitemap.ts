@@ -6,7 +6,6 @@ export const STATIC_SITEMAP_PATHS = [
   '/states',
   '/regions',
   '/guides',
-  '/gear',
   '/itineraries',
   '/checklist',
   '/shop',

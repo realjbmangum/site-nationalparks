@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { getAllParks, getStatesWithCounts, REGIONS, stateNameToSlug } from '../lib/db';
+import { guidePath } from '../lib/guides';
 import { STATIC_SITEMAP_PATHS } from '../lib/sitemap';
 
 const site = 'https://bestusnationalparks.com';
@@ -7,13 +9,15 @@ const site = 'https://bestusnationalparks.com';
 export const GET: APIRoute = async ({ locals }) => {
   const db = locals.runtime.env.DB;
 
-  const [parks, states] = await Promise.all([
+  const [parks, states, guides] = await Promise.all([
     getAllParks(db),
     getStatesWithCounts(db),
+    getCollection('guides'),
   ]);
 
   const pages = [...new Set([
     ...STATIC_SITEMAP_PATHS,
+    ...guides.map((guide) => guidePath(guide.data.slug)),
     ...parks.map(p => `/parks/${p.slug}`),
     ...states.map(s => `/states/${stateNameToSlug(s.state)}`),
     ...Object.keys(REGIONS).map(r => `/regions/${r}`),
