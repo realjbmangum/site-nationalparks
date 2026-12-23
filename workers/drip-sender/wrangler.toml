@@ -5,6 +5,11 @@ name = "parks-drip-sender"
 main = "index.ts"
 compatibility_date = "2025-01-01"
 
+# Keep the Worker off the public workers.dev URL. Cron still runs.
+# Manual HTTP triggers require Authorization: Bearer $DRIP_TRIGGER_SECRET.
+workers_dev = false
+preview_urls = false
+
 # Run every hour
 [triggers]
 crons = ["0 * * * *"]
@@ -15,5 +20,7 @@ binding = "DB"
 database_name = "national-parks"
 database_id = "ff199121-eb1b-4c5a-8a6c-8ae514705068"
 
-# Secrets (set via wrangler secret put):
+# Secrets (set via wrangler secret put) BEFORE deploying this Worker:
 # - SENDGRID_API_KEY
+# - DRIP_TRIGGER_SECRET   (required for any HTTP trigger; cron does not need it)
+# - UNSUBSCRIBE_SECRET    (optional; must match the Pages env var of the same name)

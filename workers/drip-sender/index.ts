@@ -5,13 +5,23 @@
  * 30-email drip, checks if it's time for their next email based on days
  * since signup. Sends via SendGrid Mail Send API and updates drip_position.
  *
- * Manual trigger: GET https://parks-drip-sender.<account>.workers.dev
+ * Manual trigger: authenticated GET/POST with
+ *   Authorization: Bearer $DRIP_TRIGGER_SECRET
  * Pass ?test=true to do a dry run (logs but doesn't send).
+ *
+ * The HTTP handler fails closed with 401 when DRIP_TRIGGER_SECRET is unset
+ * or the Authorization header is missing/invalid. Cron continues to work
+ * without that secret.
  */
+
+import { authorizeDripTrigger } from './auth';
+import { buildUnsubscribeUrl } from './unsubscribe-url';
 
 interface Env {
   DB: D1Database;
   SENDGRID_API_KEY: string;
+  DRIP_TRIGGER_SECRET?: string;
+  UNSUBSCRIBE_SECRET?: string;
 }
 
 interface Subscriber {
@@ -44,6 +54,9 @@ export default {
   },
 
   async fetch(request: Request, env: Env): Promise<Response> {
+    const unauthorized = authorizeDripTrigger(request, env.DRIP_TRIGGER_SECRET);
+    if (unauthorized) return unauthorized;
+
     const url = new URL(request.url);
     const testMode = url.searchParams.get('test') === 'true';
 
@@ -101,7 +114,7 @@ async function processDrip(
     }
 
     // Personalize the email
-    const unsubscribeUrl = `${SITE_URL}/api/unsubscribe?e=${btoa(sub.email)}`;
+    const unsubscribeUrl = await buildUnsubscribeUrl(SITE_URL, sub.email, env.UNSUBSCRIBE_SECRET);
     const personalizedHtml = emailData.html
       .replace(/\{\{UNSUBSCRIBE_URL\}\}/g, unsubscribeUrl)
       .replace(/\{\{EMAIL_NUMBER\}\}/g, String(nextEmail));

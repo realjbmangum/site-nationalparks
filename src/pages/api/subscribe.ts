@@ -1,5 +1,14 @@
 import type { APIRoute } from 'astro';
 import { addNewsletterSubscriber } from '../../lib/db';
+import {
+  getTurnstileToken,
+  isHoneypotTriggered,
+  MAX_SUBSCRIBE_BODY_BYTES,
+  parseSubscribeEmail,
+  verifyTurnstileToken,
+  type SubscribePayload,
+} from '../../lib/subscribe-guard';
+import { buildUnsubscribeUrl } from '../../lib/unsubscribe';
 
 const FROM_EMAIL = 'hello@bestusnationalparks.com';
 const FROM_NAME = 'Best US National Parks';
@@ -11,14 +20,51 @@ export const POST: APIRoute = async ({ request, locals }) => {
   };
 
   try {
-    const body = await request.json();
-    const email = body.email?.trim()?.toLowerCase();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const rawBody = await request.text();
+    if (rawBody.length > MAX_SUBSCRIBE_BODY_BYTES) {
       return new Response(
         JSON.stringify({ success: false, error: 'Please enter a valid email address.' }),
         { status: 400, headers }
       );
+    }
+
+    let body: SubscribePayload;
+    try {
+      body = JSON.parse(rawBody) as SubscribePayload;
+    } catch {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Please enter a valid email address.' }),
+        { status: 400, headers }
+      );
+    }
+
+    // Bots that fill hidden fields get a fake success and no email is sent.
+    if (isHoneypotTriggered(body.company_website)) {
+      return new Response(
+        JSON.stringify({ success: true, alreadySubscribed: false }),
+        { status: 200, headers }
+      );
+    }
+
+    const email = parseSubscribeEmail(body.email);
+    if (!email) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Please enter a valid email address.' }),
+        { status: 400, headers }
+      );
+    }
+
+    const turnstileSecret = locals.runtime.env.TURNSTILE_SECRET_KEY;
+    if (turnstileSecret) {
+      const token = getTurnstileToken(body);
+      const remoteIp = request.headers.get('CF-Connecting-IP');
+      const verified = token ? await verifyTurnstileToken(turnstileSecret, token, remoteIp) : false;
+      if (!verified) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Please complete the verification challenge and try again.' }),
+          { status: 400, headers }
+        );
+      }
     }
 
     const db = locals.runtime.env.DB;
@@ -41,7 +87,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
             .first<{ subject: string; html: string }>();
 
           if (emailData) {
-            const unsubscribeUrl = `${SITE_URL}/api/unsubscribe?e=${btoa(email)}`;
+            const unsubscribeUrl = await buildUnsubscribeUrl(
+              SITE_URL,
+              email,
+              locals.runtime.env.UNSUBSCRIBE_SECRET
+            );
             const personalizedHtml = emailData.html
               .replace(/\{\{UNSUBSCRIBE_URL\}\}/g, unsubscribeUrl)
               .replace(/\{\{EMAIL_NUMBER\}\}/g, '1');

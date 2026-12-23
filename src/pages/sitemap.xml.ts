@@ -20,6 +20,7 @@ export const GET: APIRoute = async ({ locals }) => {
     '/guides',
     '/gear',
     '/itineraries',
+    '/checklist',
     '/about',
     '/contact',
     '/affiliate-disclosure',

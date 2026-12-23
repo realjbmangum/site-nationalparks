@@ -59,6 +59,17 @@ Stored in **Cloudflare Pages** (not local .env files):
 | `PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
 | `PUBLIC_WEB3FORMS_KEY` | Web3Forms access key |
 | `PUBLIC_MAPBOX_TOKEN` | Mapbox token (for maps) |
+| `UNSUBSCRIBE_SECRET` | Optional HMAC secret for signed newsletter unsubscribe links. Set the same value on Pages and the drip Worker. Unsigned legacy links still work after the visitor confirms on a POST form. |
+| `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile secret. When unset, `/api/subscribe` skips Turnstile so signups keep working. |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Optional Turnstile site key. The homepage widget renders only when this is set. |
+
+Drip Worker secrets (`workers/drip-sender`):
+
+| Variable | Description |
+|----------|-------------|
+| `SENDGRID_API_KEY` | SendGrid key used by cron sends |
+| `DRIP_TRIGGER_SECRET` | Required Bearer secret for any HTTP trigger. The Worker returns 401 when this is unset or invalid. Cron does not need it. |
+| `UNSUBSCRIBE_SECRET` | Optional; must match the Pages value so new drip emails include signed unsubscribe URLs. |
 
 ---
 
