@@ -17,11 +17,15 @@ const guides = [
     content: [
       {
         heading: 'Get the America the Beautiful Pass',
-        text: 'If you plan to visit more than 2-3 parks in a year, the $80 annual pass pays for itself. It covers entrance fees at all 400+ National Park Service sites, plus National Forests, Wildlife Refuges, and BLM lands. Buy it at any park entrance or online at USGS.gov.',
+        text: 'If you plan to visit more than 2-3 parks in a year, an annual pass can pay for itself. US residents pay $80. Nonresidents pay $250. At 11 busy parks, nonresidents aged 16 and older also pay a $100 per-person fee unless they enter with a pass. Passes cover entrance fees at National Park Service sites, plus National Forests, Wildlife Refuges, and BLM lands.',
+        href: '/guides/2027-national-park-pass-and-entrance-fee-guide',
+        linkLabel: 'Read the 2027 pass and entrance fee guide',
       },
       {
         heading: 'Make Reservations Early',
-        text: 'Popular parks like Yosemite, Glacier, Rocky Mountain, and Arches now require timed entry reservations during peak season (typically May-October). Reservations open 60-120 days in advance and sell out within minutes. Set calendar reminders and be ready at 7am MT when Recreation.gov releases new dates.',
+        text: 'Reservation rules change by park and by year. Glacier announced that vehicle reservations will not be required anywhere in the park in 2027. Yosemite and Arches dropped timed entry in 2026. Some parks still require permits, campground bookings, or other reservations, so check the current rules before you travel.',
+        href: '/guides/2027-national-park-reservations-permit-deadlines-tracker',
+        linkLabel: 'See the 2027 reservations and permit deadlines tracker',
       },
       {
         heading: 'Arrive Early or Stay Late',
@@ -338,7 +342,7 @@ const filterItems = [
           Latest park planning guides
         </h2>
         <p class="text-gray-600 mb-8">
-          Seasonal picks and 2027 reservation deadlines, checked against official NPS pages.
+          February park picks, 2027 pass prices, and reservation deadlines, checked against official NPS pages.
         </p>
         <div class="grid md:grid-cols-2 gap-6">
           {featuredGuides.map((guide) => (
@@ -402,6 +406,14 @@ const filterItems = [
                   <p class="text-gray-700 leading-relaxed">
                     {section.text}
                   </p>
+                  {section.href && section.linkLabel && (
+                    <a
+                      href={section.href}
+                      class="inline-block mt-3 text-sm font-semibold text-primary hover:underline"
+                    >
+                      {section.linkLabel}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -522,7 +534,7 @@ const filterItems = [
           class="bg-white rounded-lg p-4 text-center hover:shadow-md transition-shadow"
         >
           <div class="font-semibold text-gray-900">America the Beautiful</div>
-          <div class="text-sm text-gray-500">$80 annual pass</div>
+          <div class="text-sm text-gray-500">$80 resident and $250 nonresident annual passes</div>
         </a>
         <a
           href="/shop"
