@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  canonicalUrl?: string;
+  type?: 'website' | 'article';
   schema?: object;
   robots?: string;
   titleAbsolute?: boolean;
 }
 
-const { title, description, image, schema, robots, titleAbsolute } = Astro.props;
+const { title, description, image, canonicalUrl, type, schema, robots, titleAbsolute } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,6 +28,8 @@ const { title, description, image, schema, robots, titleAbsolute } = Astro.props
       title={title}
       description={description}
       image={image}
+      canonicalUrl={canonicalUrl}
+      type={type}
       schema={schema}
       robots={robots}
       titleAbsolute={titleAbsolute}

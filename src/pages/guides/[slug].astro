@@ -1,0 +1,68 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { notFound } from '../../lib/not-found';
+import { guideArticleSchema, guidePath, isGuideSlug } from '../../lib/guides';
+import siteConfig from '../../data/site-config.json';
+
+const { slug } = Astro.params;
+
+if (!isGuideSlug(slug)) {
+  return notFound((path) => Astro.rewrite(path));
+}
+
+const entry = await getEntry('guides', slug);
+
+if (!entry || entry.data.slug !== slug) {
+  return notFound((path) => Astro.rewrite(path));
+}
+
+const { Content } = await render(entry);
+const canonical = `${siteConfig.url}${guidePath(entry.data.slug)}`;
+const schema = guideArticleSchema(entry.data, canonical);
+---
+
+<BaseLayout
+  title={entry.data.seoTitle}
+  titleAbsolute
+  description={entry.data.metaDescription}
+  canonicalUrl={canonical}
+  type="article"
+  schema={schema}
+>
+  <article class="bg-white">
+    <header class="bg-primary text-white py-12 md:py-16">
+      <div class="container-site max-w-4xl">
+        <nav class="text-white/80 text-sm mb-4" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-white">Home</a>
+          <span class="mx-2">/</span>
+          <a href="/guides" class="hover:text-white">Guides</a>
+        </nav>
+        <p class="text-secondary font-medium text-sm uppercase tracking-wider mb-3">
+          National park guide
+        </p>
+        <h1 class="text-4xl md:text-5xl font-display font-bold mb-4">
+          {entry.data.title}
+        </h1>
+        <p class="text-white/80 text-sm">
+          Last verified: {entry.data.lastVerified}
+        </p>
+      </div>
+    </header>
+
+    <div class="container-site max-w-4xl py-10 md:py-14">
+      <div class="guide-article">
+        <Content />
+      </div>
+
+      <nav
+        class="mt-12 pt-8 border-t border-gray-200 flex flex-wrap gap-3"
+        aria-label="Related pages"
+      >
+        <a href="/guides" class="btn-outline">All guides</a>
+        <a href="/shop" class="btn-secondary">Shop</a>
+        <a href="/checklist" class="btn-primary">Park checklist</a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>

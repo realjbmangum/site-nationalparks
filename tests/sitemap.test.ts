@@ -13,8 +13,13 @@ describe('sitemap static paths', () => {
     assert.equal(STATIC_SITEMAP_PATHS.includes('/submit'), true);
   });
 
+  it('omits /gear from the static sitemap paths', () => {
+    assert.equal((STATIC_SITEMAP_PATHS as readonly string[]).includes('/gear'), false);
+  });
+
   it('is the source used by the sitemap route', () => {
     const source = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
     assert.equal(source.includes('STATIC_SITEMAP_PATHS'), true);
+    assert.equal(source.includes("getCollection('guides')"), true);
   });
 });

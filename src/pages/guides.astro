@@ -1,6 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { guidePath } from '../lib/guides';
+
+const featuredGuides = (await getCollection('guides')).sort(
+  (a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99)
+);
 
 const guides = [
   {
@@ -321,6 +327,37 @@ const filterItems = [
       <p class="text-xl text-white/90 max-w-2xl mx-auto">
         Expert planning guides and detailed road trip itineraries to help you make the most of America's national parks.
       </p>
+    </div>
+  </section>
+
+  <!-- Featured articles -->
+  <section class="section-padding bg-white">
+    <div class="container-site">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-display font-bold text-gray-900 mb-3">
+          Latest park planning guides
+        </h2>
+        <p class="text-gray-600 mb-8">
+          Seasonal picks and 2027 reservation deadlines, checked against official NPS pages.
+        </p>
+        <div class="grid md:grid-cols-2 gap-6">
+          {featuredGuides.map((guide) => (
+            <a
+              href={guidePath(guide.data.slug)}
+              class="group bg-gray-50 rounded-xl p-6 hover:shadow-md transition-shadow border border-gray-100"
+            >
+              <p class="text-sm font-medium text-primary mb-2">Guide article</p>
+              <h3 class="text-2xl font-display font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">
+                {guide.data.title}
+              </h3>
+              <p class="text-gray-600 leading-relaxed mb-4">
+                {guide.data.metaDescription}
+              </p>
+              <span class="text-sm font-semibold text-primary">Read the guide</span>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
