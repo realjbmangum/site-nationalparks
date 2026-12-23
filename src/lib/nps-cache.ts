@@ -69,9 +69,19 @@ export async function getCachedNPSData<T>(
     }
 
     // Cache miss or expired - fetch fresh data
-    const freshData = await fetcher();
+    let freshData: T;
+    try {
+      freshData = await fetcher();
+    } catch (fetchError) {
+      console.error(`Fetch error for ${cacheKey}:`, fetchError);
+      // Do not cache failures. Prefer stale data over an empty poisoned cache.
+      if (cached) {
+        return cached.data;
+      }
+      return [] as unknown as T;
+    }
 
-    // Store in cache
+    // Store in cache. Legitimate empty results are cached; failed fetches are not.
     const entry: CacheEntry<T> = {
       data: freshData,
       cachedAt: Date.now(),
@@ -151,6 +161,11 @@ export async function getCacheStats(
     alerts: { cached: false, age: null },
     events: { cached: false, age: null },
     campgrounds: { cached: false, age: null },
+    visitorcenters: { cached: false, age: null },
+    webcams: { cached: false, age: null },
+    thingstodo: { cached: false, age: null },
+    places: { cached: false, age: null },
+    newsreleases: { cached: false, age: null },
   };
 
   if (!kv || !parkCode) return stats;

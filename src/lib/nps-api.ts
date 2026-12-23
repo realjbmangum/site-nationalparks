@@ -91,6 +91,7 @@ export interface NPSEvent {
   parkCode: string;
   dateStart: string;
   dateEnd: string;
+  date?: string;
   dates: string[];
   times: Array<{
     timeStart: string;
@@ -112,6 +113,53 @@ export interface NPSEvent {
     altText: string;
     caption: string;
   }>;
+}
+
+/** Raw NPS events payload uses lowercase keys such as `datestart`. */
+export interface NPSEventRaw {
+  id?: string;
+  title?: string;
+  description?: string;
+  parkCode?: string;
+  sitecode?: string;
+  dateStart?: string;
+  datestart?: string;
+  dateEnd?: string;
+  dateend?: string;
+  date?: string;
+  dates?: string[];
+  times?: Array<{
+    timeStart?: string;
+    timestart?: string;
+    timeEnd?: string;
+    timeend?: string;
+  }>;
+  location?: string;
+  types?: string[];
+  category?: string;
+  tags?: string[];
+  regresUrl?: string;
+  regresurl?: string;
+  regresInfo?: string;
+  regresinfo?: string;
+  contactName?: string;
+  contactTelephoneNumber?: string;
+  contactEmailAddress?: string;
+  feeInfo?: string;
+  isRegresRequired?: string;
+  isregresrequired?: string;
+  images?: Array<{
+    url: string;
+    altText: string;
+    caption: string;
+  }>;
+}
+
+export class NPSApiError extends Error {
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options);
+    this.name = 'NPSApiError';
+  }
 }
 
 export interface NPSVisitorCenter {
@@ -288,14 +336,15 @@ export class NPSClient {
 
       if (!response.ok) {
         console.error(`NPS API error: ${response.status} ${response.statusText}`);
-        return [];
+        throw new NPSApiError(`NPS API error: ${response.status} ${response.statusText}`);
       }
 
       const data: NPSApiResponse<T> = await response.json();
       return data.data || [];
     } catch (error) {
+      if (error instanceof NPSApiError) throw error;
       console.error("NPS API fetch error:", error);
-      return [];
+      throw new NPSApiError("NPS API fetch error", { cause: error });
     }
   }
 
@@ -326,11 +375,13 @@ export class NPSClient {
     // Get events starting from today
     const today = new Date().toISOString().split("T")[0];
 
-    return this.fetch<NPSEvent>("/events", {
+    const events = await this.fetch<NPSEventRaw>("/events", {
       parkCode,
       dateStart: today,
       limit: "20",
     });
+
+    return events.map((event) => normalizeNPSEvent(event));
   }
 
   /**
@@ -426,22 +477,114 @@ export function getAlertColors(category: NPSAlert["category"]): { bg: string; te
   return colorMap[category] || { bg: "bg-gray-500", text: "text-white" };
 }
 
+function parseISODate(value: string | undefined): Date | null {
+  if (!value) return null;
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function toISODate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Map the live NPS events payload (lowercase keys) onto the camelCase shape
+ * used by the site. Recurring events keep the series `datestart`, so the next
+ * occurrence comes from `dates` or `date`.
+ */
+export function normalizeNPSEvent(raw: NPSEventRaw | NPSEvent): NPSEvent {
+  const rawEvent = raw as NPSEventRaw;
+  const dates = Array.isArray(rawEvent.dates) ? rawEvent.dates.filter(Boolean) : [];
+  const dateStart = rawEvent.dateStart || rawEvent.datestart || rawEvent.date || dates[0] || '';
+  const dateEnd = rawEvent.dateEnd || rawEvent.dateend || dateStart;
+
+  return {
+    id: rawEvent.id || '',
+    title: rawEvent.title || '',
+    description: rawEvent.description || '',
+    parkCode: rawEvent.parkCode || rawEvent.sitecode || '',
+    dateStart,
+    dateEnd,
+    date: rawEvent.date,
+    dates,
+    times: (rawEvent.times || []).map((time) => ({
+      timeStart: time.timeStart || time.timestart || '',
+      timeEnd: time.timeEnd || time.timeend || '',
+    })),
+    location: rawEvent.location || '',
+    types: rawEvent.types || [],
+    category: rawEvent.category || '',
+    tags: rawEvent.tags || [],
+    regresUrl: rawEvent.regresUrl || rawEvent.regresurl || '',
+    regresInfo: rawEvent.regresInfo || rawEvent.regresinfo || '',
+    contactName: rawEvent.contactName || '',
+    contactTelephoneNumber: rawEvent.contactTelephoneNumber || '',
+    contactEmailAddress: rawEvent.contactEmailAddress || '',
+    feeInfo: rawEvent.feeInfo || '',
+    isRegresRequired: rawEvent.isRegresRequired || rawEvent.isregresrequired || '',
+    images: rawEvent.images || [],
+  };
+}
+
+/**
+ * Next calendar date this event occurs, preferring the NPS `dates` array.
+ */
+export function getEventOccurrenceDate(event: NPSEvent | NPSEventRaw, today = new Date()): string | null {
+  const normalized = normalizeNPSEvent(event);
+  const todayLocal = new Date(today);
+  todayLocal.setHours(0, 0, 0, 0);
+  const todayISO = toISODate(todayLocal);
+
+  const upcomingDates = (normalized.dates || [])
+    .filter((value) => Boolean(parseISODate(value)) && value >= todayISO)
+    .sort();
+  if (upcomingDates.length > 0) {
+    return upcomingDates[0];
+  }
+
+  const candidates = [normalized.date, normalized.dateStart, normalized.dateEnd];
+  for (const candidate of candidates) {
+    const parsed = parseISODate(candidate);
+    if (parsed && parsed >= todayLocal) {
+      return candidate!.slice(0, 10);
+    }
+  }
+
+  const endDate = parseISODate(normalized.dateEnd);
+  if (endDate && endDate >= todayLocal) {
+    return todayISO;
+  }
+
+  return null;
+}
+
 /**
  * Filter and sort events to show only upcoming ones
  */
-export function getUpcomingEvents(events: NPSEvent[], limit = 5): NPSEvent[] {
-  const today = new Date();
+export function getUpcomingEvents(
+  events: Array<NPSEvent | NPSEventRaw>,
+  limit = 5,
+  today = new Date()
+): NPSEvent[] {
+  today = new Date(today);
   today.setHours(0, 0, 0, 0);
 
   return events
-    .filter((event) => {
-      const startDate = new Date(event.dateStart);
-      return startDate >= today;
+    .map((event) => {
+      const normalized = normalizeNPSEvent(event);
+      const occurrence = getEventOccurrenceDate(normalized, today);
+      return occurrence ? { ...normalized, dateStart: occurrence } : null;
     })
+    .filter((event): event is NPSEvent => event !== null)
     .sort((a, b) => {
-      const dateA = new Date(a.dateStart);
-      const dateB = new Date(b.dateStart);
-      return dateA.getTime() - dateB.getTime();
+      const dateA = parseISODate(a.dateStart)?.getTime() ?? 0;
+      const dateB = parseISODate(b.dateStart)?.getTime() ?? 0;
+      return dateA - dateB;
     })
     .slice(0, limit);
 }

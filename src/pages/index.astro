@@ -7,6 +7,8 @@ import AdSlot from '../components/AdSlot.astro';
 
 // Get D1 database from Cloudflare runtime
 const db = Astro.locals.runtime.env.DB;
+const turnstileSiteKey =
+  Astro.locals.runtime.env.PUBLIC_TURNSTILE_SITE_KEY || import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
 // Fetch featured parks (most visited)
 const featuredParks = await getFeaturedParks(db, 6);
@@ -142,7 +144,8 @@ const homeSchema = {
           ))}
         </div>
       ) : (
-        <!-- Placeholder cards when no data -->
+        <>
+        {/* Placeholder cards when no data */}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             { name: 'Great Smoky Mountains', state: 'Tennessee, North Carolina', visitors: '12.9M' },
@@ -170,6 +173,7 @@ const homeSchema = {
             </div>
           ))}
         </div>
+        </>
       )}
 
       <div class="text-center mt-10">
@@ -283,19 +287,34 @@ const homeSchema = {
           Join our newsletter and receive a printable checklist of all 63 national parks,
           plus trip planning tips and seasonal guides.
         </p>
-        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            aria-label="Email address for newsletter"
-            class="flex-grow px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-            required
-          />
-          <button type="submit" id="newsletter-btn" class="btn-primary whitespace-nowrap">
-            Get Free Checklist
-          </button>
+        <form id="newsletter-form" class="relative flex flex-col gap-3 max-w-md mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              aria-label="Email address for newsletter"
+              class="flex-grow px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+              maxlength="254"
+              required
+            />
+            <button type="submit" id="newsletter-btn" class="btn-primary whitespace-nowrap">
+              Get Free Checklist
+            </button>
+          </div>
+          <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+            <label>
+              Company website
+              <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          {turnstileSiteKey && (
+            <div class="cf-turnstile mx-auto" data-sitekey={turnstileSiteKey}></div>
+          )}
         </form>
+        {turnstileSiteKey && (
+          <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        )}
         <p id="newsletter-message" class="text-gray-700 text-sm mt-4">
           No spam, ever. Unsubscribe anytime.
         </p>
@@ -315,12 +334,14 @@ const homeSchema = {
     btn.textContent = 'Signing up...';
 
     const email = (form.querySelector('input[name="email"]') as HTMLInputElement)?.value;
+    const honeypot = (form.querySelector('input[name="company_website"]') as HTMLInputElement)?.value;
+    const turnstileToken = (form.querySelector('input[name="cf-turnstile-response"]') as HTMLInputElement)?.value;
 
     try {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, company_website: honeypot, turnstileToken }),
       });
 
       const data = await response.json();

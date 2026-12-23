@@ -1,5 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { redirectTarget } from './lib/redirects';
+import { applySecurityHeaders } from './lib/security-headers';
 
 function redirect(location: string): Response {
   return new Response(null, {
@@ -10,9 +11,14 @@ function redirect(location: string): Response {
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const method = context.request.method;
-  if (method !== 'GET' && method !== 'HEAD') return next();
+  let response: Response;
 
-  const target = redirectTarget(new URL(context.request.url));
-  if (target) return redirect(target);
-  return next();
+  if (method !== 'GET' && method !== 'HEAD') {
+    response = await next();
+  } else {
+    const target = redirectTarget(new URL(context.request.url));
+    response = target ? redirect(target) : await next();
+  }
+
+  return applySecurityHeaders(response);
 });

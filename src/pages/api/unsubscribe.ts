@@ -1,64 +1,85 @@
 import type { APIRoute } from 'astro';
 import { unsubscribeEmail } from '../../lib/db';
+import {
+  decodeEmailParam,
+  htmlResponse,
+  renderUnsubscribePage,
+  verifyUnsubscribeSignature,
+} from '../../lib/unsubscribe';
 
-export const GET: APIRoute = async ({ url, locals }) => {
-  const encoded = url.searchParams.get('e');
+async function readUnsubscribeParams(request: Request, url: URL): Promise<{
+  encoded: string | null;
+  signature: string | null;
+}> {
+  if (request.method === 'POST') {
+    const contentType = request.headers.get('content-type') || '';
+    if (contentType.includes('application/x-www-form-urlencoded') || contentType.includes('multipart/form-data')) {
+      const form = await request.formData();
+      return {
+        encoded: typeof form.get('e') === 'string' ? String(form.get('e')) : url.searchParams.get('e'),
+        signature: typeof form.get('s') === 'string' ? String(form.get('s')) : url.searchParams.get('s'),
+      };
+    }
+  }
 
+  return {
+    encoded: url.searchParams.get('e'),
+    signature: url.searchParams.get('s'),
+  };
+}
+
+async function resolveSubscriber(
+  encoded: string | null,
+  signature: string | null,
+  secret: string | undefined
+): Promise<{ email: string; encoded: string; signature: string | null } | Response> {
   if (!encoded) {
-    return new Response(unsubscribePage('Invalid unsubscribe link.', false), {
-      status: 400,
-      headers: { 'Content-Type': 'text/html' },
-    });
+    return htmlResponse(renderUnsubscribePage({ kind: 'error', message: 'Invalid unsubscribe link.' }), 400);
   }
 
-  let email: string;
-  try {
-    email = atob(encoded);
-  } catch {
-    return new Response(unsubscribePage('Invalid unsubscribe link.', false), {
-      status: 400,
-      headers: { 'Content-Type': 'text/html' },
-    });
+  const email = decodeEmailParam(encoded);
+  if (!email) {
+    return htmlResponse(renderUnsubscribePage({ kind: 'error', message: 'Invalid unsubscribe link.' }), 400);
   }
 
-  const db = locals.runtime.env.DB;
-  await unsubscribeEmail(db, email);
+  const signatureOk = await verifyUnsubscribeSignature(email, signature, secret);
+  if (!signatureOk) {
+    return htmlResponse(renderUnsubscribePage({ kind: 'error', message: 'Invalid unsubscribe link.' }), 400);
+  }
 
-  return new Response(unsubscribePage(email, true), {
-    status: 200,
-    headers: { 'Content-Type': 'text/html' },
-  });
+  return { email, encoded, signature };
+}
+
+export const GET: APIRoute = async ({ request, url, locals }) => {
+  const { encoded, signature } = await readUnsubscribeParams(request, url);
+  const resolved = await resolveSubscriber(encoded, signature, locals.runtime.env.UNSUBSCRIBE_SECRET);
+  if (resolved instanceof Response) return resolved;
+
+  // GET never unsubscribes. Link scanners and prefetchers only see a confirmation form.
+  return htmlResponse(
+    renderUnsubscribePage({
+      kind: 'confirm',
+      email: resolved.email,
+      encodedEmail: resolved.encoded,
+      signature: resolved.signature,
+    }),
+    200
+  );
 };
 
-function unsubscribePage(emailOrError: string, success: boolean): string {
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${success ? 'Unsubscribed' : 'Error'} | Best US National Parks</title>
-  <style>
-    body { margin: 0; padding: 0; background: #f7f5f2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .wrap { max-width: 480px; margin: 80px auto; text-align: center; padding: 0 20px; }
-    .card { background: #fff; border-radius: 12px; padding: 40px 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    h1 { color: #1E4D2B; font-size: 24px; margin: 0 0 12px; }
-    p { color: #555; font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
-    a { display: inline-block; background: #1E4D2B; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    a:hover { background: #163d22; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      ${success
-        ? `<h1>You've been unsubscribed</h1>
-           <p>${emailOrError} has been removed from our mailing list. We're sorry to see you go.</p>`
-        : `<h1>Something went wrong</h1>
-           <p>${emailOrError}</p>`
-      }
-      <a href="https://bestusnationalparks.com">Back to Best US National Parks</a>
-    </div>
-  </div>
-</body>
-</html>`;
-}
+export const POST: APIRoute = async ({ request, url, locals }) => {
+  const { encoded, signature } = await readUnsubscribeParams(request, url);
+  const resolved = await resolveSubscriber(encoded, signature, locals.runtime.env.UNSUBSCRIBE_SECRET);
+  if (resolved instanceof Response) return resolved;
+
+  const db = locals.runtime.env.DB;
+  await unsubscribeEmail(db, resolved.email);
+
+  return htmlResponse(
+    renderUnsubscribePage({
+      kind: 'success',
+      email: resolved.email,
+    }),
+    200
+  );
+};
