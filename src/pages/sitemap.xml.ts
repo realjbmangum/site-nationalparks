@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getAllParks, getStatesWithCounts, REGIONS, stateNameToSlug } from '../lib/db';
+import { STATIC_SITEMAP_PATHS } from '../lib/sitemap';
 
 const site = 'https://bestusnationalparks.com';
 
@@ -12,20 +13,7 @@ export const GET: APIRoute = async ({ locals }) => {
   ]);
 
   const pages = [...new Set([
-    '/',
-    '/parks',
-    '/map',
-    '/states',
-    '/regions',
-    '/guides',
-    '/gear',
-    '/itineraries',
-    '/checklist',
-    '/about',
-    '/contact',
-    '/affiliate-disclosure',
-    '/privacy',
-    '/terms',
+    ...STATIC_SITEMAP_PATHS,
     ...parks.map(p => `/parks/${p.slug}`),
     ...states.map(s => `/states/${stateNameToSlug(s.state)}`),
     ...Object.keys(REGIONS).map(r => `/regions/${r}`),

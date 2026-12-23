@@ -10,9 +10,10 @@ interface Props {
   image?: string;
   schema?: object;
   robots?: string;
+  titleAbsolute?: boolean;
 }
 
-const { title, description, image, schema, robots } = Astro.props;
+const { title, description, image, schema, robots, titleAbsolute } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,6 +28,7 @@ const { title, description, image, schema, robots } = Astro.props;
       image={image}
       schema={schema}
       robots={robots}
+      titleAbsolute={titleAbsolute}
     />
   </head>
   <body class="min-h-screen flex flex-col">

@@ -10,6 +10,7 @@ interface Props {
   type?: 'website' | 'article';
   schema?: object;
   robots?: string;
+  titleAbsolute?: boolean;
 }
 
 const {
@@ -20,10 +21,13 @@ const {
   type = 'website',
   schema,
   robots,
+  titleAbsolute = false,
 } = Astro.props;
 
 const pageTitle = title
-  ? siteConfig.seo.titleTemplate.replace('%s', title)
+  ? titleAbsolute
+    ? title
+    : siteConfig.seo.titleTemplate.replace('%s', title)
   : siteConfig.seo.defaultTitle;
 
 // One URL per page: apex host, no query, no trailing slash (homepage keeps "/").
