@@ -101,6 +101,12 @@ describe('published guide articles', () => {
     );
   });
 
+  it('keeps comparison-table park names from breaking mid-word', () => {
+    const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+    assert.equal(css.includes('.guide-article td a'), true);
+    assert.equal(css.includes('white-space: nowrap'), true);
+  });
+
   it('does not introduce em dashes or /gear links in the articles', () => {
     for (const guide of guides) {
       assert.equal(guide.markdown.includes('\u2014'), false, `${guide.data.slug} has an em dash`);
