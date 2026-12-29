@@ -240,7 +240,7 @@ Temperatures are the February averages or typical winter ranges published on eac
 5. **Pack layers and traction.** Desert nights can drop to freezing, and snowy parks recommend traction devices.
 6. **Check spring permit dates.** The Half Dome preseason lottery runs March 1-31, 2027, under Yosemite's standing annual rule. See the [2027 tracker](/guides/2027-national-park-reservations-permit-deadlines-tracker).
 7. **Check pass prices.** See the [2027 National Park Pass and Entrance Fee Guide](/guides/2027-national-park-pass-and-entrance-fee-guide).
-8. **Track your parks.** Print the free [63 National Parks Checklist](/checklist), and browse park badge stickers, posters, and mugs in the [shop](/shop).
+8. **Track your parks.** Print the free [64 National Parks Checklist](/checklist), and browse park badge stickers, posters, and mugs in the [shop](/shop).
 
 ## Frequently asked questions
 

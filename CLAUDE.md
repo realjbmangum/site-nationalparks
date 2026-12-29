@@ -24,7 +24,7 @@
 ## D1 Database
 
 ### Tables
-- `parks` - All 63 national parks
+- `parks` - All 64 national parks
 - `submissions` - User tips and corrections
 - `contact_messages` - Contact form messages
 - `newsletter_subscribers` - Newsletter signups
@@ -70,7 +70,7 @@ Set in **Cloudflare Pages dashboard**:
 site-nationalparks-directory/
 ├── d1-schema.sql          # Database schema
 ├── data/
-│   └── seed-parks.sql     # All 63 parks data
+│   └── seed-parks.sql     # All 64 parks data
 ├── src/
 │   ├── components/        # Reusable UI components
 │   ├── data/
@@ -128,7 +128,7 @@ site-nationalparks-directory/
 
 | Slug | Name | Parks |
 |------|------|-------|
-| west | Western US | ~31 |
+| west | Western US | 36 |
 | alaska | Alaska | 8 |
 | southeast | Southeast | 9 |
 | northeast | Northeast | 3 |

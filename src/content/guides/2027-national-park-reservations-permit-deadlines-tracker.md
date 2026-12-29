@@ -212,7 +212,7 @@ The Smokies do not use timed entry, but every vehicle parked for longer than 15 
 
 ## Plan your 2027 park trips
 
-- Print the free [63 National Parks Checklist](/checklist) and mark the parks on your 2027 list.
+- Print the free [64 National Parks Checklist](/checklist) and mark the parks on your 2027 list.
 - Pick up a park badge sticker or poster in the [shop](/shop).
 - For winter trip ideas, read [Best US National Parks to Visit in January 2027](/guides/best-us-national-parks-january-2027).
 
