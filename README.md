@@ -79,7 +79,7 @@ This site uses the following tables (prefix: `parks`):
 
 | Table | Purpose |
 |-------|---------|
-| `parks_locations` | National parks data (all 63 parks) |
+| `parks_locations` | National parks data (all 64 parks) |
 | `parks_submissions` | User-submitted tips and corrections (pending review) |
 | `parks_contact_messages` | Contact form messages |
 

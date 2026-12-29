@@ -9,6 +9,7 @@ import {
 } from '../../lib/db';
 import AdSlot from '../../components/AdSlot.astro';
 import { notFound } from '../../lib/not-found';
+import siteConfig from '../../data/site-config.json';
 
 const { slug } = Astro.params;
 
@@ -172,7 +173,7 @@ const stateSchema = {
         Explore More National Parks
       </h2>
       <p class="text-gray-600 mb-6 max-w-xl mx-auto">
-        Discover all 63 national parks across the United States or find parks by region.
+        Discover all {siteConfig.stats.parkCount} national parks across the United States or find parks by region.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/parks" class="btn-primary">View All Parks</a>

@@ -26,8 +26,8 @@ const totalParks = parks.length;
 ---
 
 <BaseLayout
-  title="63 National Parks Checklist | Free Printable Tracker"
-  description="Free printable checklist of all 63 US national parks. Track your visits, set goals, and plan your next adventure."
+  title={`${totalParks} National Parks Checklist | Free Printable Tracker`}
+  description={`Free printable checklist of all ${totalParks} US national parks. Track your visits, set goals, and plan your next adventure.`}
 >
   <!-- Print Styles -->
   <style is:inline>
@@ -67,7 +67,7 @@ const totalParks = parks.length;
         FREE PRINTABLE CHECKLIST
       </div>
       <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 drop-shadow-lg">
-        The 63 National Parks Checklist
+        The {totalParks} National Parks Checklist
       </h1>
       <p class="text-xl md:text-2xl text-white/85 max-w-2xl mx-auto mb-10 leading-relaxed">
         Track every park you've visited. Set your goal. Check them off as you go.
@@ -115,7 +115,7 @@ const totalParks = parks.length;
   <!-- Print-only Header -->
   <div class="print-header hidden items-center justify-between px-4 py-6 border-b-2 border-primary">
     <div>
-      <h1 class="font-display font-bold text-2xl text-primary" style="margin:0">63 National Parks Checklist</h1>
+      <h1 class="font-display font-bold text-2xl text-primary" style="margin:0">{totalParks} National Parks Checklist</h1>
       <p class="text-sm text-gray-500" style="margin:4px 0 0 0">bestusnationalparks.com</p>
     </div>
     <div class="text-right">
@@ -169,7 +169,7 @@ const totalParks = parks.length;
       <div id="completion-message" class="hidden no-print text-center py-12">
         <div class="text-6xl mb-4">🏆</div>
         <h2 class="text-3xl font-display font-bold text-primary mb-3">You've Visited Every National Park!</h2>
-        <p class="text-gray-600 text-lg max-w-lg mx-auto">All 63 parks checked off. That's an incredible achievement — you're officially part of an elite group of adventurers.</p>
+        <p class="text-gray-600 text-lg max-w-lg mx-auto">All {totalParks} parks checked off. That's an incredible achievement — you're officially part of an elite group of adventurers.</p>
       </div>
 
       <!-- Bottom CTAs -->
@@ -224,8 +224,8 @@ const totalParks = parks.length;
     if (count < 20) return 'Adventurer';
     if (count < 35) return 'Trailblazer';
     if (count < 50) return 'Park Ranger';
-    if (count < 63) return 'Nearly There!';
-    return 'Legend — All 63!';
+    if (count < totalParks) return 'Nearly There!';
+    return `Legend — All ${totalParks}!`;
   }
 
   function updateProgress(checked) {

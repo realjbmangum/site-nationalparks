@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { guidePath } from '../lib/guides';
+import siteConfig from '../data/site-config.json';
 
 const featuredGuides = (await getCollection('guides')).sort(
   (a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99)
@@ -554,7 +555,7 @@ const filterItems = [
         Ready to Explore?
       </h2>
       <p class="text-gray-600 mb-6">
-        Find your next adventure from our complete guide to all 63 national parks.
+        Find your next adventure from our complete guide to all {siteConfig.stats.parkCount} national parks.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/parks" class="btn-primary">Browse All Parks</a>

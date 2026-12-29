@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ParkCard from '../components/ParkCard.astro';
 import siteConfig from '../data/site-config.json';
-import { getFeaturedParks, getRegionsWithCounts, REGIONS } from '../lib/db';
+import { getFeaturedParks, getRegionsWithCounts, getTotalParkCount, REGIONS } from '../lib/db';
 import AdSlot from '../components/AdSlot.astro';
 
 // Get D1 database from Cloudflare runtime
@@ -12,6 +12,7 @@ const turnstileSiteKey =
 
 // Fetch featured parks (most visited)
 const featuredParks = await getFeaturedParks(db, 6);
+const parkCount = await getTotalParkCount(db);
 
 // Get region counts from database
 const regionCounts = await getRegionsWithCounts(db);
@@ -56,7 +57,7 @@ const homeSchema = {
     <!-- Hero Content -->
     <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
       <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6 drop-shadow-lg">
-        Explore America's 63 National Parks
+        Explore America's {parkCount} National Parks
       </h1>
       <p class="text-xl md:text-2xl mb-8 text-white/90 drop-shadow">
         {siteConfig.tagline}
@@ -110,7 +111,7 @@ const homeSchema = {
     <div class="container-site">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
         <div>
-          <div class="text-4xl font-display font-bold text-secondary mb-1">63</div>
+          <div class="text-4xl font-display font-bold text-secondary mb-1">{parkCount}</div>
           <div class="text-white/80">National Parks</div>
         </div>
         <div>
@@ -178,7 +179,7 @@ const homeSchema = {
 
       <div class="text-center mt-10">
         <a href="/parks" class="btn-primary">
-          View All 63 Parks
+          View All {parkCount} Parks
         </a>
       </div>
     </div>
@@ -201,7 +202,7 @@ const homeSchema = {
               <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
-              All 63 national parks mapped
+              All {parkCount} national parks mapped
             </li>
             <li class="flex items-center gap-3 text-gray-700">
               <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
@@ -284,7 +285,7 @@ const homeSchema = {
           Get Your Free Parks Checklist
         </h2>
         <p class="text-gray-800 mb-8">
-          Join our newsletter and receive a printable checklist of all 63 national parks,
+          Join our newsletter and receive a printable checklist of all {parkCount} national parks,
           plus trip planning tips and seasonal guides.
         </p>
         <form id="newsletter-form" class="relative flex flex-col gap-3 max-w-md mx-auto">

@@ -230,7 +230,7 @@ Temperatures are the January averages or typical ranges published by each park's
 4. **Carry traction for snowy parks.** Bryce Canyon, Zion, and Grand Canyon all recommend traction devices for icy trails.
 5. **Check conditions the day before.** Winter storms can close roads for a day or more at Bryce Canyon and make driving poor at Zion and Grand Canyon.
 6. **Watch permit dates.** The Angels Landing seasonal lottery for spring hikes opens January 1, 2027. Details are in the [2027 Reservations & Permit Deadlines Tracker](/guides/2027-national-park-reservations-permit-deadlines-tracker).
-7. **Track your parks.** Print the free [63 National Parks Checklist](/checklist) and mark off each January trip.
+7. **Track your parks.** Print the free [64 National Parks Checklist](/checklist) and mark off each January trip.
 8. **Bring home a souvenir.** Browse park badge stickers, posters, mugs, and tees in the [shop](/shop).
 
 ## Frequently asked questions

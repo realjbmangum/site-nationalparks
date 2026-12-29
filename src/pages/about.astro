@@ -5,7 +5,7 @@ import siteConfig from '../data/site-config.json';
 
 <BaseLayout
   title="About Us"
-  description="Learn about Best US National Parks - your independent guide to exploring America's 63 national parks."
+  description={`Learn about Best US National Parks - your independent guide to exploring America's ${siteConfig.stats.parkCount} national parks.`}
 >
   <div class="section-padding bg-white">
     <div class="container-site">
@@ -28,7 +28,7 @@ import siteConfig from '../data/site-config.json';
 
           <h2 class="font-display">What We Offer</h2>
           <ul>
-            <li><strong>Comprehensive Park Guides</strong> - Detailed information on all 63 US national parks</li>
+            <li><strong>Comprehensive Park Guides</strong> - Detailed information on all {siteConfig.stats.parkCount} US national parks</li>
             <li><strong>Interactive Map</strong> - Find parks near you or plan your road trip route</li>
             <li><strong>Trip Planning Resources</strong> - Best times to visit, what to pack, and insider tips</li>
             <li><strong>Honest Reviews</strong> - Real experiences and recommendations from park visitors</li>

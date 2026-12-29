@@ -115,6 +115,7 @@ Most fee-charging parks sell a standard entrance pass that is good for seven con
 | [Saguaro](/parks/saguaro) | $25 | $20 | $15 | No |
 | [Dry Tortugas](/parks/dry-tortugas) | n/a (boat or seaplane only) | n/a | $15 | No |
 | [Virgin Islands](/parks/virgin-islands) | No entrance fee | No entrance fee | No entrance fee | No |
+| [Chiricahua](/parks/chiricahua) | No entrance fee | No entrance fee | No entrance fee | No |
 
 A vehicle fee covers the vehicle and everyone inside it, so a family in one car pays one vehicle fee. People aged 15 and younger are free. Virgin Islands National Park charges no entrance fee, but Trunk Bay charges a $5 per person amenity fee for ages 16 and up, and that fee is not waived on fee-free days. Many parks no longer accept cash, so bring a card.
 
@@ -174,7 +175,7 @@ Yes, where a park requires them. NPS notes that annual passes cover entrance fee
 
 ## Plan your next park trip
 
-- Track the parks you have visited with the free [63 National Parks Checklist](/checklist).
+- Track the parks you have visited with the free [64 National Parks Checklist](/checklist).
 - Pick up a park badge sticker, poster, or mug in the [shop](/shop).
 - See what is coming up for spring and summer in the [2027 Reservations & Permit Deadlines Tracker](/guides/2027-national-park-reservations-permit-deadlines-tracker).
 

@@ -30,8 +30,9 @@ function loadSeedParks(): SeedPark[] {
 const parks = loadSeedParks();
 
 describe('park SEO copy', () => {
-  it('loads all 63 parks from seed data', () => {
-    assert.equal(parks.length, 63);
+  it('loads all 64 parks from seed data', () => {
+    assert.equal(parks.length, 64);
+    assert.equal(parks.some((park) => park.slug === 'chiricahua'), true);
   });
 
   it('does not double "National Park" in the full name or H1', () => {

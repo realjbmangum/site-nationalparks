@@ -60,7 +60,7 @@ describe('published guide articles', () => {
     assert.match(january.body, /\| \[Everglades\]\(\/parks\/everglades\)/);
     assert.match(january.body, /## Frequently asked questions/);
     assert.match(january.body, /\[shop\]\(\/shop\)/);
-    assert.match(january.body, /\[63 National Parks Checklist\]\(\/checklist\)/);
+    assert.match(january.body, /\[64 National Parks Checklist\]\(\/checklist\)/);
     assert.match(
       january.body,
       /\/guides\/2027-national-park-reservations-permit-deadlines-tracker/
@@ -70,7 +70,7 @@ describe('published guide articles', () => {
     assert.match(tracker.body, /Angels Landing seasonal lottery, January 1-20, 2027/);
     assert.match(tracker.body, /\/guides\/best-us-national-parks-january-2027/);
     assert.match(tracker.body, /\[shop\]\(\/shop\)/);
-    assert.match(tracker.body, /\[63 National Parks Checklist\]\(\/checklist\)/);
+    assert.match(tracker.body, /\[64 National Parks Checklist\]\(\/checklist\)/);
 
     const passGuide = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[2]);
     const february = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[3]);
