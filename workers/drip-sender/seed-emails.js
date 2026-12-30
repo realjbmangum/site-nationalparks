@@ -36,7 +36,7 @@ for (const file of files) {
   const filePath = path.join(dripDir, file);
   const html = fs.readFileSync(filePath, 'utf8');
 
-  // Extract subject from HTML comment: "  Subject: Your 63 Parks Checklist Is Here"
+  // Extract subject from HTML comment: "  Subject: Your 64 Parks Checklist Is Here"
   const subjectMatch = html.match(/Subject:\s*(.+)/);
   const subject = subjectMatch
     ? subjectMatch[1].trim()
