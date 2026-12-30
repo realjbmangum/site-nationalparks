@@ -48,4 +48,26 @@ describe('Chiricahua National Park data', () => {
     const image = readFileSync(new URL('../public/images/parks/chiricahua.jpg', import.meta.url));
     assert.ok(image.length > 10000);
   });
+
+  it('credits the 1924 monument to Coolidge proclamation and the 2026 park to Congress', () => {
+    const migration = readFileSync(
+      new URL('../data/migrate-chiricahua-national-park.sql', import.meta.url),
+      'utf8'
+    );
+    const wordingFix = readFileSync(
+      new URL('../data/migrate-chiricahua-monument-wording.sql', import.meta.url),
+      'utf8'
+    );
+
+    for (const sql of [migration, wordingFix]) {
+      assert.equal(sql.includes('Congress first protected the area as a national monument in 1924'), false);
+      assert.match(sql, /President Calvin Coolidge established Chiricahua National Monument by presidential proclamation on April 18, 1924/);
+      assert.match(sql, /Congress redesignated it Chiricahua National Park when the Chiricahua National Park Act was signed on October 20, 2026/);
+      assert.equal(sql.includes('\u2014'), false);
+    }
+
+    assert.match(wordingFix, /UPDATE parks/);
+    assert.match(wordingFix, /WHERE slug = 'chiricahua'/);
+    assert.equal(wordingFix.includes('--remote'), true);
+  });
 });
