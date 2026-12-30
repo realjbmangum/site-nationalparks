@@ -1,4 +1,4 @@
--- All 63 US National Parks Data
+-- All 64 US National Parks Data
 -- Run this to populate the parks_locations table
 
 INSERT INTO parks_locations (name, slug, state, states, region, latitude, longitude, established, size_acres, annual_visitors, entrance_fee, reservation_required, difficulty, nps_url, photo_url, features) VALUES
@@ -38,6 +38,8 @@ INSERT INTO parks_locations (name, slug, state, states, region, latitude, longit
 ('Carlsbad Caverns', 'carlsbad-caverns', 'New Mexico', ARRAY['New Mexico'], 'west', 32.1232, -104.5567, '1930-05-14', 46766, 500000, 15, true, 'family', 'https://www.nps.gov/cave/', 'https://images.unsplash.com/photo-1497375638960-ca368c7231e4?w=1200', '{"camping": true, "lodging": false, "rv_facilities": true, "wheelchair_accessible": true, "dog_friendly": false}'::jsonb),
 
 ('Channel Islands', 'channel-islands', 'California', ARRAY['California'], 'west', 34.0069, -119.7785, '1980-03-05', 249561, 400000, 0, false, 'challenging', 'https://www.nps.gov/chis/', 'https://images.unsplash.com/photo-1590071089561-a8a79c4b4e4c?w=1200', '{"camping": true, "lodging": false, "rv_facilities": false, "wheelchair_accessible": false, "dog_friendly": false}'::jsonb),
+
+('Chiricahua', 'chiricahua', 'Arizona', ARRAY['Arizona'], 'west', 32.0101, -109.3568, '2026-10-20', 12025, 70406, 0, false, 'moderate', 'https://www.nps.gov/chir/', '/images/parks/chiricahua.jpg', '{"camping": true, "lodging": false, "rv_facilities": true, "wheelchair_accessible": true, "dog_friendly": false}'::jsonb),
 
 ('Death Valley', 'death-valley', 'California', ARRAY['California', 'Nevada'], 'west', 36.5054, -117.0794, '1994-10-31', 3408407, 1700000, 30, false, 'challenging', 'https://www.nps.gov/deva/', 'https://images.unsplash.com/photo-1544080923-b4d28fb2c1fd?w=1200', '{"camping": true, "lodging": true, "rv_facilities": true, "wheelchair_accessible": true, "dog_friendly": true}'::jsonb),
 
@@ -129,7 +131,7 @@ INSERT INTO parks_locations (name, slug, state, states, region, latitude, longit
 
 ('Virgin Islands', 'virgin-islands', 'US Virgin Islands', ARRAY['US Virgin Islands'], 'islands', 18.3358, -64.7505, '1956-08-02', 15052, 300000, 0, false, 'family', 'https://www.nps.gov/viis/', 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200', '{"camping": true, "lodging": false, "rv_facilities": false, "wheelchair_accessible": true, "dog_friendly": false}'::jsonb),
 
--- Final parks to reach 63
+-- Final parks to reach 64
 ('Glacier', 'glacier', 'Montana', ARRAY['Montana'], 'west', 48.7596, -113.7870, '1910-05-11', 1013125, 3100000, 35, true, 'challenging', 'https://www.nps.gov/glac/', 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1200', '{"camping": true, "lodging": true, "rv_facilities": true, "wheelchair_accessible": true, "dog_friendly": false}'::jsonb),
 
 ('Kings Canyon', 'kings-canyon', 'California', ARRAY['California'], 'west', 36.8879, -118.5551, '1940-03-04', 461901, 700000, 35, false, 'challenging', 'https://www.nps.gov/seki/', 'https://images.unsplash.com/photo-1527489377706-5bf97e608852?w=1200', '{"camping": true, "lodging": true, "rv_facilities": true, "wheelchair_accessible": true, "dog_friendly": false}'::jsonb),
