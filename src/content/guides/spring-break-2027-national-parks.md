@@ -119,17 +119,17 @@ The Department of the Interior announced on December 24, 2026 that 2026 entrance
 
 ## Spring break planning checklist
 
-- [ ] Confirm your school break dates and check for holiday weekends.
-- [ ] Pick parks that fit your trip type and the weather you want.
-- [ ] Book lodging and campsites early.
-- [ ] Check reservation and permit rules for each park in the [2027 tracker](/guides/2027-national-park-reservations-permit-deadlines-tracker).
-- [ ] Decide whether an annual pass saves money for your trip.
-- [ ] Plan early starts and weekday visits at busy parks.
-- [ ] Pack layers, sun protection, and plenty of water.
-- [ ] Download offline maps, since cell service is limited in many parks.
-- [ ] Check park alerts the day before you arrive.
-- [ ] Print the free [64 National Parks Checklist](/checklist) to track your visits.
-- [ ] Browse the [shop](/shop) for maps, journals, and stickers.
+- Confirm your school break dates and check for holiday weekends.
+- Pick parks that fit your trip type and the weather you want.
+- Book lodging and campsites early.
+- Check reservation and permit rules for each park in the [2027 tracker](/guides/2027-national-park-reservations-permit-deadlines-tracker).
+- Decide whether an annual pass saves money for your trip.
+- Plan early starts and weekday visits at busy parks.
+- Pack layers, sun protection, and plenty of water.
+- Download offline maps, since cell service is limited in many parks.
+- Check park alerts the day before you arrive.
+- Print the free [64 National Parks Checklist](/checklist) to track your visits.
+- Browse the [shop](/shop) for maps, journals, and stickers.
 
 ## Frequently asked questions
 
