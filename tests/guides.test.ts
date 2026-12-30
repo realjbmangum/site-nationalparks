@@ -17,6 +17,9 @@ const PUBLISHED_SLUGS = [
   '2027-national-park-reservations-permit-deadlines-tracker',
   '2027-national-park-pass-and-entrance-fee-guide',
   'best-us-national-parks-february-2027',
+  'best-us-national-parks-march-2027',
+  'spring-break-2027-national-parks',
+  'meet-chiricahua-americas-64th-national-park',
 ] as const;
 
 function loadGuideFiles() {
@@ -99,6 +102,44 @@ describe('published guide articles', () => {
       february.body,
       /\/guides\/2027-national-park-pass-and-entrance-fee-guide/
     );
+    assert.match(february.body, /\/guides\/best-us-national-parks-march-2027/);
+
+    const march = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[4]);
+    const springBreak = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[5]);
+    const chiricahua = guides.find((guide) => guide.data.slug === PUBLISHED_SLUGS[6]);
+    assert.ok(march);
+    assert.ok(springBreak);
+    assert.ok(chiricahua);
+
+    assert.match(march.body, /## Quick comparison: best national parks in March/);
+    assert.match(march.body, /\| \[Death Valley\]\(\/parks\/death-valley\)/);
+    assert.match(march.body, /\| \[Chiricahua\]\(\/parks\/chiricahua\)/);
+    assert.match(march.body, /## Frequently asked questions/);
+    assert.match(march.body, /\[shop\]\(\/shop\)/);
+    assert.match(march.body, /\[64 National Parks Checklist\]\(\/checklist\)/);
+    assert.match(march.body, /\/guides\/spring-break-2027-national-parks/);
+    assert.match(march.body, /\/guides\/meet-chiricahua-americas-64th-national-park/);
+    assert.equal(march.body.includes('Editor notes'), false);
+    assert.equal(march.markdown.includes('draft for Brian'), false);
+
+    assert.match(springBreak.body, /## Best spring break parks by trip type/);
+    assert.match(springBreak.body, /## Timed-entry and reservation needs for spring 2027/);
+    assert.match(springBreak.body, /## Frequently asked questions/);
+    assert.match(springBreak.body, /\[shop\]\(\/shop\)/);
+    assert.match(springBreak.body, /\[64 National Parks Checklist\]\(\/checklist\)/);
+    assert.match(springBreak.body, /\/guides\/best-us-national-parks-march-2027/);
+    assert.equal(springBreak.body.includes('Editor notes'), false);
+
+    assert.match(chiricahua.body, /## When and how Chiricahua became a national park/);
+    assert.match(chiricahua.body, /64th national park/);
+    assert.match(chiricahua.body, /Chiricahua is the newest national park, and it brings the total to 64/);
+    assert.match(chiricahua.body, /## Frequently asked questions/);
+    assert.match(chiricahua.body, /\[shop\]\(\/shop\)/);
+    assert.match(chiricahua.body, /\[64 National Parks Checklist\]\(\/checklist\)/);
+    assert.match(chiricahua.body, /\/guides\/best-us-national-parks-march-2027/);
+    assert.equal(chiricahua.body.includes('Editor notes'), false);
+    assert.equal(chiricahua.body.includes('63 national parks'), false);
+    assert.equal(chiricahua.body.includes('63rd'), false);
   });
 
   it('keeps comparison-table park names from breaking mid-word', () => {
