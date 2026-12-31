@@ -13,6 +13,8 @@ interface Env {
   NPS_API_KEY: string;
   SENDGRID_API_KEY?: string;
   UNSUBSCRIBE_SECRET?: string;
+  UNSUBSCRIBE_REQUIRE_SIGNATURE?: string;
+  UNSUBSCRIBE_CUTOFF_ISO?: string;
   TURNSTILE_SECRET_KEY?: string;
   PUBLIC_TURNSTILE_SITE_KEY?: string;
 }

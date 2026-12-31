@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="sky-ideabook" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7D7A1"/>
+      <stop offset="0.45" stop-color="#E7C48A"/>
+      <stop offset="1" stop-color="#7FA3B5"/>
+    </linearGradient>
+    <filter id="grain-ideabook" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#F3EBDD"/>
+  <rect width="800" height="600" filter="url(#grain-ideabook)" opacity="0.55"/>
+  <ellipse cx="400" cy="548" rx="270" ry="16" fill="#1F2933" opacity="0.12"/>
+  
+    <path d="M80 120 C200 88 320 120 400 150 C480 120 600 88 720 120 V500 C600 468 480 500 400 530 C320 500 200 468 80 500 Z" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M400 150 V530" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+    <circle cx="200" cy="210" r="38" fill="#FFB627" opacity="0.22"/>
+    <circle cx="200" cy="210" r="20" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M228.0 210.0 L242.0 210.0" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M219.8 229.8 L229.7 239.7" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M200.0 238.0 L200.0 252.0" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M180.2 229.8 L170.3 239.7" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M172.0 210.0 L158.0 210.0" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M180.2 190.2 L170.3 180.3" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M200.0 182.0 L200.0 168.0" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/><path d="M219.8 190.2 L229.7 180.3" stroke="#F4A300" stroke-width="2" stroke-linecap="round"/>
+  </g>
+    <path d="M140 280 H340 M140 316 H320 M140 352 H330" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="150" y="390" width="180" height="50" rx="6" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="460,300 510,230 560,300" fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(600 302) scale(0.9)">
+    <polygon points="0,-34 14,-10 7,-10 18,12 9,12 22,34 -22,34 -9,12 -18,12 -7,-10 -14,-10" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-3.5" y="34" width="7" height="12" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <path d="M450 350 H680 M450 386 H640 M450 422 H620" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="460" y="450" width="180" height="28" rx="4" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  
+</svg>

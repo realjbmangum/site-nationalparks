@@ -59,8 +59,10 @@ Stored in **Cloudflare Pages** (not local .env files):
 | `PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
 | `PUBLIC_WEB3FORMS_KEY` | Web3Forms access key |
 | `PUBLIC_MAPBOX_TOKEN` | Mapbox token (for maps) |
-| `UNSUBSCRIBE_SECRET` | Optional HMAC secret for signed newsletter unsubscribe links. Set the same value on Pages and the drip Worker. Unsigned legacy links still work after the visitor confirms on a POST form. |
-| `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile secret. When unset, `/api/subscribe` skips Turnstile so signups keep working. |
+| `UNSUBSCRIBE_SECRET` | Optional HMAC secret for signed newsletter unsubscribe links. Set the same value on Pages and the drip Worker. A non-empty `s` that does not match the HMAC is always rejected. Unsigned legacy links still work during the grace window after the visitor confirms on a POST form. |
+| `UNSUBSCRIBE_REQUIRE_SIGNATURE` | Optional. Set to `true` after `UNSUBSCRIBE_SECRET` is live to reject unsigned unsubscribe links. |
+| `UNSUBSCRIBE_CUTOFF_ISO` | Optional ISO date. After this instant, unsigned unsubscribe links are rejected when `UNSUBSCRIBE_SECRET` is set. |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret. Local `astro dev` can skip Turnstile when unset; production rejects subscribe requests if this secret is missing. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Optional Turnstile site key. The homepage widget renders only when this is set. |
 
 Drip Worker secrets (`workers/drip-sender`):
@@ -69,7 +71,7 @@ Drip Worker secrets (`workers/drip-sender`):
 |----------|-------------|
 | `SENDGRID_API_KEY` | SendGrid key used by cron sends |
 | `DRIP_TRIGGER_SECRET` | Required Bearer secret for any HTTP trigger. The Worker returns 401 when this is unset or invalid. Cron does not need it. |
-| `UNSUBSCRIBE_SECRET` | Optional; must match the Pages value so new drip emails include signed unsubscribe URLs. |
+| `UNSUBSCRIBE_SECRET` | Optional; must match the Pages value so new drip emails include signed unsubscribe URLs and `List-Unsubscribe` headers. |
 
 ---
 

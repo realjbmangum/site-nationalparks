@@ -10,5 +10,6 @@ describe('security headers', () => {
       assert.equal(file.includes(`${name}: ${value}`), true, `${name} missing from public/_headers`);
     }
     assert.equal(file.includes(CONTENT_SECURITY_POLICY), true);
+    assert.equal(CONTENT_SECURITY_POLICY.includes('https://fundingchoicesmessages.google.com'), true);
   });
 });

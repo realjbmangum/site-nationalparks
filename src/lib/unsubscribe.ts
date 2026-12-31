@@ -50,21 +50,50 @@ export async function signUnsubscribeEmail(email: string, secret: string): Promi
   return bytesToHex(signature);
 }
 
+export interface UnsubscribeSignaturePolicy {
+  requireSignature?: boolean;
+  cutoffIso?: string;
+  now?: Date;
+}
+
+export function shouldRequireUnsubscribeSignature(
+  secret: string | undefined,
+  policy: UnsubscribeSignaturePolicy = {}
+): boolean {
+  if (!secret) return false;
+  if (policy.requireSignature) return true;
+  if (policy.cutoffIso) {
+    const cutoff = Date.parse(policy.cutoffIso);
+    const now = policy.now ?? new Date();
+    if (!Number.isNaN(cutoff) && now.getTime() >= cutoff) return true;
+  }
+  return false;
+}
+
 export async function verifyUnsubscribeSignature(
   email: string,
   signature: string | null,
-  secret: string | undefined
+  secret: string | undefined,
+  policy: UnsubscribeSignaturePolicy = {}
 ): Promise<boolean> {
   if (!secret) {
     // Secret is not configured yet: rely on POST confirmation for CSRF/scanner protection.
     return true;
   }
-  if (!signature) {
-    // Legacy unsigned links from already-sent drip emails still work after the user confirms.
-    return true;
+
+  const provided = signature?.trim() ?? '';
+  if (provided) {
+    // A non-empty `s` must match the HMAC. Never fall back to unsigned handling
+    // when a caller supplies a signature that does not verify.
+    const expected = await signUnsubscribeEmail(email, secret);
+    return timingSafeEqualHex(expected, provided.toLowerCase());
   }
-  const expected = await signUnsubscribeEmail(email, secret);
-  return timingSafeEqualHex(expected, signature.toLowerCase());
+
+  // Grace window: unsigned links from already-sent drip emails still work after
+  // the user confirms. Once UNSUBSCRIBE_SECRET is set, flip
+  // UNSUBSCRIBE_REQUIRE_SIGNATURE=true or set UNSUBSCRIBE_CUTOFF_ISO so unsigned
+  // links are rejected with no further code change.
+  return !shouldRequireUnsubscribeSignature(secret, policy);
 }
 
 export async function buildUnsubscribeUrl(

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="sky-bundle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7D7A1"/>
+      <stop offset="0.45" stop-color="#E7C48A"/>
+      <stop offset="1" stop-color="#7FA3B5"/>
+    </linearGradient>
+    <filter id="grain-bundle" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#F3EBDD"/>
+  <rect width="800" height="600" filter="url(#grain-bundle)" opacity="0.55"/>
+  <ellipse cx="410" cy="548" rx="250" ry="18" fill="#1F2933" opacity="0.12"/>
+  
+    <g transform="rotate(-10 280 310)">
+      <rect x="92" y="78" width="340" height="430" rx="6" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="116" y="104" width="292" height="250" fill="url(#sky-bundle)" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(128 128) scale(0.58)"><path d="
+    M 36 52
+    L 52 46 L 70 50 L 78 68 L 70 92 L 62 118 L 58 144
+    L 70 166 L 88 180 L 108 174 L 124 160
+    L 146 172 L 164 188 L 176 214 L 192 238 L 210 248
+    L 224 226 L 236 206 L 258 198 L 286 192 L 314 188
+    L 332 196 L 338 220 L 346 248 L 334 262 L 324 240 L 322 214
+    L 340 196 L 364 182 L 388 164 L 408 142 L 420 118
+    L 412 98 L 426 82 L 416 64 L 430 48 L 416 34
+    L 392 30 L 372 40
+    L 352 28 L 338 46 L 322 34
+    L 292 30 L 262 34 L 232 28 L 202 34 L 172 28
+    L 142 34 L 112 28 L 82 36 L 54 40 Z
+  " fill="#2D6A3E" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <circle cx="188" cy="188" r="8" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="250" cy="210" r="8" fill="#B5532A" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310" cy="176" r="8" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="128" y="372" width="268" height="18" rx="3" fill="#1E4D2B"/>
+      <rect x="128" y="404" width="200" height="12" rx="3" fill="#8A5A3C"/>
+    </g>
+    <g transform="rotate(9 530 300)">
+      <rect x="390" y="70" width="310" height="420" rx="6" fill="#FFFCF6" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="414" y="96" width="262" height="180" fill="#7FA3B5" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="430,250 475,180 520,250" fill="#1E4D2B" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="500,250 560,154 620,250" fill="#15361D" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(600 252) scale(0.7)">
+    <polygon points="0,-34 14,-10 7,-10 18,12 9,12 22,34 -22,34 -9,12 -18,12 -7,-10 -14,-10" fill="#FFB627" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-3.5" y="34" width="7" height="12" fill="#5B3A29" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      <circle cx="438" cy="304" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="496" cy="304" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="554" cy="304" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="612" cy="304" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="438" cy="344" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="496" cy="344" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="554" cy="344" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="612" cy="344" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="438" cy="384" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="496" cy="384" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="554" cy="384" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="612" cy="384" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="438" cy="424" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="496" cy="424" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="554" cy="424" r="12" fill="#C9C2B2" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="612" cy="424" r="12" fill="#F4A300" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <rect x="628" y="400" width="22" height="120" rx="10" fill="#F4A300" transform="rotate(28 639 460)" stroke="#1F2933" stroke-opacity="0.8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="656,508 676,528 640,536" fill="#1F2933" opacity="0.8"/>
+  
+</svg>

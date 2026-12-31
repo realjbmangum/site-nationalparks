@@ -14,6 +14,55 @@ const FROM_EMAIL = 'hello@bestusnationalparks.com';
 const FROM_NAME = 'Best US National Parks';
 const SITE_URL = 'https://bestusnationalparks.com';
 
+const GENERIC_SUCCESS = { success: true };
+
+async function sendWelcomeEmail(
+  db: D1Database,
+  email: string,
+  apiKey: string,
+  unsubscribeSecret?: string
+): Promise<void> {
+  const emailData = await db
+    .prepare('SELECT subject, html FROM drip_emails WHERE position = 1')
+    .first<{ subject: string; html: string }>();
+
+  if (!emailData) return;
+
+  const unsubscribeUrl = await buildUnsubscribeUrl(SITE_URL, email, unsubscribeSecret);
+  const personalizedHtml = emailData.html
+    .replace(/\{\{UNSUBSCRIBE_URL\}\}/g, unsubscribeUrl)
+    .replace(/\{\{EMAIL_NUMBER\}\}/g, '1');
+
+  const payload: Record<string, unknown> = {
+    personalizations: [{ to: [{ email }] }],
+    from: { email: FROM_EMAIL, name: FROM_NAME },
+    subject: emailData.subject,
+    content: [{ type: 'text/html', value: personalizedHtml }],
+  };
+
+  // One-click POST unsubscribe is only safe on HMAC-signed links.
+  if (unsubscribeSecret) {
+    payload.headers = {
+      'List-Unsubscribe': `<${unsubscribeUrl}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    };
+  }
+
+  await fetch('https://api.sendgrid.com/v3/mail/send', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  await db
+    .prepare('UPDATE newsletter_subscribers SET drip_position = 1 WHERE email = ?')
+    .bind(email)
+    .run();
+}
+
 export const POST: APIRoute = async ({ request, locals }) => {
   const headers = {
     'Content-Type': 'application/json',
@@ -40,10 +89,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // Bots that fill hidden fields get a fake success and no email is sent.
     if (isHoneypotTriggered(body.company_website)) {
-      return new Response(
-        JSON.stringify({ success: true, alreadySubscribed: false }),
-        { status: 200, headers }
-      );
+      return new Response(JSON.stringify(GENERIC_SUCCESS), { status: 200, headers });
     }
 
     const email = parseSubscribeEmail(body.email);
@@ -65,6 +111,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
           { status: 400, headers }
         );
       }
+    } else if (!import.meta.env.DEV) {
+      // Fail closed outside local development when the secret is missing.
+      return new Response(
+        JSON.stringify({ success: false, error: 'Please complete the verification challenge and try again.' }),
+        { status: 503, headers }
+      );
     }
 
     const db = locals.runtime.env.DB;
@@ -77,59 +129,26 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // Send welcome email immediately for new subscribers
-    if (!result.alreadySubscribed) {
+    // Send the welcome email after the response so new and existing
+    // subscribers share the same request latency.
+    if (!result.alreadySubscribed && !result.reactivated) {
       const apiKey = locals.runtime.env.SENDGRID_API_KEY;
       if (apiKey) {
-        try {
-          const emailData = await db
-            .prepare('SELECT subject, html FROM drip_emails WHERE position = 1')
-            .first<{ subject: string; html: string }>();
-
-          if (emailData) {
-            const unsubscribeUrl = await buildUnsubscribeUrl(
-              SITE_URL,
-              email,
-              locals.runtime.env.UNSUBSCRIBE_SECRET
-            );
-            const personalizedHtml = emailData.html
-              .replace(/\{\{UNSUBSCRIBE_URL\}\}/g, unsubscribeUrl)
-              .replace(/\{\{EMAIL_NUMBER\}\}/g, '1');
-
-            await fetch('https://api.sendgrid.com/v3/mail/send', {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${apiKey}`,
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                personalizations: [{ to: [{ email }] }],
-                from: { email: FROM_EMAIL, name: FROM_NAME },
-                subject: emailData.subject,
-                content: [{ type: 'text/html', value: personalizedHtml }],
-              }),
-            });
-
-            // Mark drip_position = 1 since we just sent the welcome email
-            await db
-              .prepare('UPDATE newsletter_subscribers SET drip_position = 1 WHERE email = ?')
-              .bind(email)
-              .run();
-          }
-        } catch {
-          // Don't fail the signup if email send fails
+        const task = sendWelcomeEmail(
+          db,
+          email,
+          apiKey,
+          locals.runtime.env.UNSUBSCRIBE_SECRET
+        ).catch(() => {
           console.error('Failed to send welcome email');
-        }
+        });
+        const waitUntil = locals.runtime.ctx?.waitUntil?.bind(locals.runtime.ctx);
+        if (waitUntil) waitUntil(task);
+        else await task;
       }
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        alreadySubscribed: result.alreadySubscribed || false,
-      }),
-      { status: 200, headers }
-    );
+    return new Response(JSON.stringify(GENERIC_SUCCESS), { status: 200, headers });
   } catch {
     return new Response(
       JSON.stringify({ success: false, error: 'Something went wrong. Please try again.' }),
